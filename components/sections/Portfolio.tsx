@@ -181,7 +181,7 @@ function ProjectCard({ project }: { project: Project }) {
         {project.thumbnail_url ? (
           <Image
             src={project.thumbnail_url}
-            alt={project.title}
+            alt={`${project.title} — ${project.category} website designed by SHG Designs, Gaborone, Botswana`}
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-500"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

@@ -1,22 +1,42 @@
 import type { Metadata } from 'next'
+import JsonLd from '@/components/JsonLd'
+import { SITE_URL } from '@/lib/constants'
 import './globals.css'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://sesigohivegroup.co.bw'),
-  title: 'SHG Designs | Digital Infrastructure & Web Solutions',
+  metadataBase: new URL(SITE_URL),
+  title: 'SHG Designs | Website Design, Domains & Payments in Gaborone, Botswana',
   description:
-    'SHG Designs - a Sesigo Hive Group brand, delivers premium websites, domains, business emails, payment gateways, and custom CMS solutions for forward-thinking businesses.',
-  keywords: ['web design', 'digital infrastructure', 'domains', 'business email', 'CMS', 'payment gateway', 'Botswana', 'Gaborone'],
+    'Website design, domain registration, business email, and payment setup for Botswana businesses. Based in Gaborone. Get a free quote on WhatsApp today.',
+  keywords: ['web design Gaborone', 'website design Botswana', 'digital infrastructure', 'domain registration Botswana', 'business email Botswana', 'payment gateway Botswana', 'Orange Money Smega', 'Botswana', 'Gaborone'],
   authors: [{ name: 'SHG Designs' }],
   openGraph: {
-    title: 'SHG Designs | Digital Infrastructure & Web Solutions',
-    description: 'Premium digital infrastructure for modern businesses.',
+    title: 'SHG Designs | Website Design, Domains & Payments in Gaborone, Botswana',
+    description:
+      'Website design, domain registration, business email, and payment setup for Botswana businesses. Based in Gaborone.',
     type: 'website',
-    url: 'https://sesigohivegroup.co.bw',
+    url: SITE_URL,
     siteName: 'SHG Designs',
   },
   robots: { index: true, follow: true },
   verification: { google: 's3ZjUN-HYQmacQkS08v-Q3ta7c-_btqlfvYdkAsSvh0' },
+}
+
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'SHG Designs',
+  alternateName: 'Sesigo Hive Group',
+  url: SITE_URL,
+  telephone: '+267 77 338 635',
+  email: 'info.sesigohive@gmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Gaborone',
+    addressCountry: 'BW',
+  },
+  areaServed: ['Botswana', 'Africa'],
+  priceRange: 'P1800 - P6500',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -29,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
+        <JsonLd data={businessSchema} />
       </head>
       <body className="antialiased">{children}</body>
     </html>

@@ -1,16 +1,24 @@
+import Link from 'next/link'
 import { Hexagon, Mail, Phone, MapPin } from 'lucide-react'
+import { DEFAULT_WHATSAPP_URL } from '@/lib/constants'
 
 const navLinks = [
-  { label: 'Home', href: '#hero' },
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Portfolio', href: '#portfolio' },
-  { label: 'Get a Quote', href: '#request' },
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/#about' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Portfolio', href: '/#portfolio' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Get a Quote', href: '/#request' },
 ]
 
 const services = [
-  'Website Design', 'Domain Management', 'Business Emails',
-  'Payment Gateways', 'Custom CMS', 'Brand Identity',
+  { label: 'Website Design', href: '/services/website-design' },
+  { label: 'E-commerce Websites', href: '/services/ecommerce-website' },
+  { label: 'Domain Registration', href: '/services/domain-registration' },
+  { label: 'Business Email', href: '/services/business-email' },
+  { label: 'Payment Gateway Integration', href: '/services/payment-gateway-integration' },
+  { label: 'Brand Identity Design', href: '/services/brand-identity-design' },
 ]
 
 export default function Footer() {
@@ -20,7 +28,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <a href="#hero" className="flex items-center gap-2.5 mb-4">
+            <Link href="/" className="flex items-center gap-2.5 mb-4">
               <div className="relative">
                 <Hexagon className="w-9 h-9 text-amber-500 fill-amber-600/20" strokeWidth={1.5} />
                 <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-amber-300 font-display tracking-tighter">
@@ -35,14 +43,14 @@ export default function Footer() {
                   Sesigo Hive Group
                 </span>
               </div>
-            </a>
+            </Link>
             <p className="text-charcoal-400 text-sm leading-relaxed mb-6">
               Premium digital infrastructure for modern businesses across Africa and beyond.
             </p>
             <div className="space-y-2 text-sm text-charcoal-400">
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-amber-600" />
-                <a href="mailto:hello@shgdesigns.co.bw" className="hover:text-amber-400 transition-colors">
+                <a href="mailto:info.sesigohive@gmail.com" className="hover:text-amber-400 transition-colors">
                   info.sesigohive@gmail.com
                 </a>
               </div>
@@ -65,9 +73,9 @@ export default function Footer() {
             <ul className="space-y-2">
               {navLinks.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="text-charcoal-400 hover:text-amber-400 text-sm transition-colors">
+                  <Link href={l.href} className="text-charcoal-400 hover:text-amber-400 text-sm transition-colors">
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -78,10 +86,10 @@ export default function Footer() {
             <h4 className="text-white font-semibold mb-4 font-display">Services</h4>
             <ul className="space-y-2">
               {services.map((s) => (
-                <li key={s}>
-                  <a href="#services" className="text-charcoal-400 hover:text-amber-400 text-sm transition-colors">
-                    {s}
-                  </a>
+                <li key={s.label}>
+                  <Link href={s.href} className="text-charcoal-400 hover:text-amber-400 text-sm transition-colors">
+                    {s.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -93,16 +101,16 @@ export default function Footer() {
             <p className="text-charcoal-300 text-sm leading-relaxed mb-4">
               Let us engineer your next digital breakthrough. No fluff, just results.
             </p>
-            <a
-              href="#request"
+            <Link
+              href="/#request"
               className="block text-center px-5 py-3 bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold rounded-xl transition-all duration-200"
             >
               Request a Quote
-            </a>
+            </Link>
             <p className="text-center text-charcoal-500 text-xs mt-3">
               Or chat on{' '}
               <a
-                href="https://wa.me/26777338635"
+                href={DEFAULT_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#25D366] hover:underline"

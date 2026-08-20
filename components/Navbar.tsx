@@ -5,11 +5,11 @@ import Link from 'next/link'
 import { Menu, X, Hexagon } from 'lucide-react'
 
 const navLinks = [
-  { label: 'Home', href: '#hero' },
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Portfolio', href: '#portfolio' },
-  { label: 'Contact', href: '#request' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Portfolio', href: '/#portfolio' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'FAQ', href: '/faq' },
 ]
 
 export default function Navbar() {
@@ -33,7 +33,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav className="flex items-center justify-between">
           {/* Logo */}
-          <a href="#hero" className="flex items-center gap-2.5 group">
+          <Link href="/" className="flex items-center gap-2.5 group">
             <div className="relative">
               <Hexagon
                 className="w-9 h-9 text-amber-500 fill-amber-600/20 group-hover:fill-amber-600/40 transition-all duration-300"
@@ -51,30 +51,30 @@ export default function Navbar() {
                 Sesigo Hive Group
               </span>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Links */}
           <ul className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <li key={link.label}>
-                <a
+                <Link
                   href={link.href}
                   className="px-4 py-2 text-sm font-medium text-charcoal-200 hover:text-amber-400 rounded-lg hover:bg-amber-600/10 transition-all duration-200"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
 
           {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <a
-              href="#request"
+            <Link
+              href="/#request"
               className="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold rounded-xl transition-all duration-200 shadow-glow-amber hover:shadow-glow-amber-lg"
             >
               Get a Quote
-            </a>
+            </Link>
           </div>
 
           {/* Mobile toggle */}
@@ -96,22 +96,22 @@ export default function Navbar() {
       >
         <div className="glass-dark border-t border-amber-600/10 px-4 pt-3 pb-5 space-y-1">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
               href={link.href}
               onClick={() => setOpen(false)}
               className="block px-4 py-3 text-sm font-medium text-charcoal-200 hover:text-amber-400 hover:bg-amber-600/10 rounded-lg transition-all duration-200"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#request"
+          <Link
+            href="/#request"
             onClick={() => setOpen(false)}
             className="block mt-3 px-5 py-3 bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold rounded-xl text-center transition-all duration-200"
           >
             Get a Quote
-          </a>
+          </Link>
         </div>
       </div>
     </header>

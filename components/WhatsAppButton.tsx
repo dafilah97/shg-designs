@@ -1,12 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-
-const WHATSAPP_NUMBER = '26777338635'
-const WHATSAPP_MESSAGE = encodeURIComponent(
-  'Hello SHG Designs, I would like to make a booking/request for your services.'
-)
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`
+import { DEFAULT_WHATSAPP_URL as WHATSAPP_URL } from '@/lib/constants'
 
 export default function WhatsAppButton() {
   const [hovered, setHovered] = useState(false)
