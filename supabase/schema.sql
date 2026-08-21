@@ -91,6 +91,30 @@ create table if not exists public.client_requests (
 );
 
 -- ─────────────────────────────
+-- BLOG POSTS TABLE (AI-generated + manual)
+-- ─────────────────────────────
+create table if not exists public.blog_posts (
+  id              uuid primary key default uuid_generate_v4(),
+  slug            text unique not null,
+  title           text not null,
+  description     text not null,
+  category        text not null default 'Guides',
+  content_html    text not null,
+  seo_keywords    text[] not null default '{}',
+  status          text not null default 'published'
+                    check (status in ('draft', 'published')),
+  source          text not null default 'manual'
+                    check (source in ('manual', 'ai')),
+  published_at    timestamptz,
+  created_at      timestamptz not null default now(),
+  updated_at      timestamptz not null default now()
+);
+
+create trigger blog_posts_updated_at
+  before update on public.blog_posts
+  for each row execute procedure update_updated_at_column();
+
+-- ─────────────────────────────
 -- ROW LEVEL SECURITY (RLS)
 -- ─────────────────────────────
 
@@ -137,6 +161,35 @@ create policy "Authenticated users can read requests"
 create policy "Authenticated users can update request status"
   on public.client_requests for update
   using (auth.role() = 'authenticated');
+
+-- Blog posts: public read (published only), authenticated read/write all
+alter table public.blog_posts enable row level security;
+
+create policy "Public can read published blog posts"
+  on public.blog_posts for select
+  using (status = 'published');
+
+create policy "Authenticated users can read all blog posts"
+  on public.blog_posts for select
+  using (auth.role() = 'authenticated');
+
+create policy "Authenticated users can insert blog posts"
+  on public.blog_posts for insert
+  with check (auth.role() = 'authenticated');
+
+create policy "Authenticated users can update blog posts"
+  on public.blog_posts for update
+  using (auth.role() = 'authenticated');
+
+create policy "Authenticated users can delete blog posts"
+  on public.blog_posts for delete
+  using (auth.role() = 'authenticated');
+
+-- Note: the AI content-generation script writes via the Supabase
+-- service_role key (SUPABASE_SERVICE_ROLE_KEY), which bypasses RLS
+-- entirely — it does not rely on the policies above. Those policies
+-- exist for the admin panel's browser session and any future manual
+-- authoring flow.
 
 -- ─────────────────────────────
 -- STORAGE BUCKET

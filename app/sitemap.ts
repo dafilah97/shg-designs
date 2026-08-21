@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { blogPosts } from '@/lib/blog'
 import { SITE_URL } from '@/lib/constants'
+import { createClient } from '@/lib/supabase-public'
 
 const services = [
   'website-design',
@@ -11,8 +12,14 @@ const services = [
   'brand-identity-design',
 ]
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
+
+  const supabase = createClient()
+  const { data: dbPosts } = await supabase
+    .from('blog_posts')
+    .select('slug, updated_at')
+    .eq('status', 'published')
 
   return [
     { url: SITE_URL, lastModified: now, changeFrequency: 'monthly', priority: 1 },
@@ -28,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogPosts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
       lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+    ...(dbPosts ?? []).map((post) => ({
+      url: `${SITE_URL}/blog/${post.slug}`,
+      lastModified: new Date(post.updated_at),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),

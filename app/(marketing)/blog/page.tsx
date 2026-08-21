@@ -4,6 +4,9 @@ import { ArrowRight } from 'lucide-react'
 import PageHeader from '@/components/PageHeader'
 import { blogPosts } from '@/lib/blog'
 import { SITE_URL } from '@/lib/constants'
+import { createClient } from '@/lib/supabase-public'
+
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Blog — Website, Domain & Payment Guides for Botswana Businesses | SHG Designs',
@@ -18,7 +21,23 @@ export const metadata: Metadata = {
   },
 }
 
-export default function BlogIndexPage() {
+async function getDbPosts() {
+  const supabase = createClient()
+  const { data } = await supabase
+    .from('blog_posts')
+    .select('slug, title, description, category, published_at')
+    .eq('status', 'published')
+    .order('published_at', { ascending: false })
+  return data ?? []
+}
+
+export default async function BlogIndexPage() {
+  const dbPosts = await getDbPosts()
+  const allPosts = [
+    ...dbPosts.map((p) => ({ slug: p.slug, title: p.title, description: p.description, category: p.category })),
+    ...blogPosts,
+  ]
+
   return (
     <>
       <PageHeader
@@ -30,7 +49,7 @@ export default function BlogIndexPage() {
 
       <section className="section-pad bg-charcoal-950">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          {blogPosts.map((post) => (
+          {allPosts.map((post) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}

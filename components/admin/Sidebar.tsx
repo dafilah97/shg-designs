@@ -5,13 +5,14 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
   Hexagon, LayoutDashboard, FolderKanban, Settings,
-  MessageSquare, LogOut, Menu, X, ExternalLink, ChevronRight,
+  MessageSquare, LogOut, Menu, X, ExternalLink, ChevronRight, Newspaper,
 } from 'lucide-react'
 import { createClient } from '@/lib/supabase'
 
 const navItems = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
   { href: '/admin/projects', label: 'Projects', icon: FolderKanban },
+  { href: '/admin/blog', label: 'Blog', icon: Newspaper },
   { href: '/admin/content', label: 'Site Content', icon: Settings },
   { href: '/admin/requests', label: 'Client Requests', icon: MessageSquare },
 ]

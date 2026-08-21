@@ -33,6 +33,21 @@ export interface ClientRequest {
   created_at: string
 }
 
+export interface BlogPost {
+  id: string
+  slug: string
+  title: string
+  description: string
+  category: string
+  content_html: string
+  seo_keywords: string[]
+  status: 'draft' | 'published'
+  source: 'manual' | 'ai'
+  published_at: string | null
+  created_at: string
+  updated_at: string
+}
+
 export interface RequestFormData {
   step: number
   name: string

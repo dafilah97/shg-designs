@@ -1,0 +1,28 @@
+name: Generate weekly blog post
+
+on:
+  schedule:
+    # Every Monday at 06:00 UTC (08:00 Africa/Johannesburg)
+    - cron: '0 6 * * 1'
+  workflow_dispatch: {}
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run generate-blog
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          # Not sensitive — it's the same public URL already shipped in the
+          # browser bundle (see .env.local.example).
+          NEXT_PUBLIC_SUPABASE_URL: https://hytugvklrzlpvwnbrnec.supabase.co

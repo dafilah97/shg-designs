@@ -141,3 +141,34 @@ body {
 .section-pad {
   @apply py-20 md:py-28;
 }
+
+/* Prose styling for AI-generated / dynamically stored blog content.
+   Mirrors the hand-coded BlogH2/BlogP/BlogList components so DB-backed
+   posts look identical to the static ones. */
+.prose-blog {
+  @apply space-y-10;
+}
+.prose-blog section + section {
+  @apply mt-10;
+}
+.prose-blog h2 {
+  @apply font-display font-bold text-white text-2xl md:text-3xl mb-4;
+}
+.prose-blog h3 {
+  @apply font-display font-bold text-white text-xl mb-3;
+}
+.prose-blog p {
+  @apply text-charcoal-300 text-base leading-relaxed mb-4;
+}
+.prose-blog ul {
+  @apply space-y-2.5 text-charcoal-300 text-base leading-relaxed list-disc list-inside marker:text-amber-500 mb-4;
+}
+.prose-blog ol {
+  @apply space-y-2.5 text-charcoal-300 text-base leading-relaxed list-decimal list-inside marker:text-amber-500 marker:font-semibold mb-4;
+}
+.prose-blog strong {
+  @apply text-white font-semibold;
+}
+.prose-blog a {
+  @apply text-amber-500 hover:text-amber-400 underline;
+}
