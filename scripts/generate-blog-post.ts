@@ -1,16 +1,14 @@
 /**
- * Generates one SEO blog post with Claude and publishes it straight to the
+ * Generates one SEO blog post with Gemini and publishes it straight to the
  * `blog_posts` table via the Supabase service role key (bypasses RLS).
  * Run manually with `npm run generate-blog`, or on a schedule by a cloud
- * cron routine that has ANTHROPIC_API_KEY / SUPABASE_SERVICE_ROLE_KEY /
+ * cron routine that has GEMINI_API_KEY / SUPABASE_SERVICE_ROLE_KEY /
  * NEXT_PUBLIC_SUPABASE_URL set as real environment variables.
  */
 import fs from 'fs'
 import path from 'path'
-import Anthropic from '@anthropic-ai/sdk'
-import { z } from 'zod'
-import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod'
 import { PostgrestClient } from '@supabase/postgrest-js'
+import { generateJson } from '../lib/gemini'
 import { blogPosts as staticBlogPosts } from '../lib/blog'
 import { CONTENT_PILLARS } from '../lib/content-strategy'
 
@@ -29,36 +27,45 @@ loadEnvLocal()
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
-const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY
 
-if (!SUPABASE_URL || !SERVICE_ROLE_KEY || !ANTHROPIC_API_KEY) {
+if (!SUPABASE_URL || !SERVICE_ROLE_KEY || !GEMINI_API_KEY) {
   console.error(
-    'Missing required env vars. Need NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY.'
+    'Missing required env vars. Need NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, GEMINI_API_KEY.'
   )
   process.exit(1)
 }
 
-const CATEGORIES = ['Pricing', 'Payments', 'Domains', 'Web Design', 'Marketing', 'Business Tips'] as const
+const CATEGORIES = ['Pricing', 'Payments', 'Domains', 'Web Design', 'Marketing', 'Business Tips']
 
-const BlogPostSchema = z.object({
-  title: z.string().describe('SEO-friendly headline, under 70 characters'),
-  slug: z
-    .string()
-    .describe('URL slug: lowercase, hyphen-separated, no special characters, derived from the title'),
-  description: z
-    .string()
-    .describe('Meta description / intro summary, 140-160 characters, written to earn a click from a Google search result'),
-  category: z.enum(CATEGORIES),
-  seo_keywords: z.array(z.string()).describe('4-8 target search phrases this post is optimized for'),
-  content_html: z
-    .string()
-    .describe(
-      'The full article body as semantic HTML fragments only: <section><h2>...</h2><p>...</p></section> repeated ' +
-      'for each section, plus <ul>/<ol>/<li> where useful and <strong>/<em> for emphasis. No <html>, <head>, <body>, ' +
-      'inline styles, class attributes, <script>, or <style> tags. 800-1200 words across 4-6 sections. End with a ' +
-      'section that nudges the reader toward requesting a quote from SHG Designs.'
-    ),
-})
+type BlogPostResult = {
+  title: string
+  slug: string
+  description: string
+  category: string
+  seo_keywords: string[]
+  content_html: string
+}
+
+const BLOG_POST_SCHEMA = {
+  type: 'object',
+  properties: {
+    title: { type: 'string', description: 'SEO-friendly headline, under 70 characters' },
+    slug: { type: 'string', description: 'URL slug: lowercase, hyphen-separated, no special characters, derived from the title' },
+    description: { type: 'string', description: 'Meta description / intro summary, 140-160 characters, written to earn a click from a Google search result' },
+    category: { type: 'string', enum: CATEGORIES },
+    seo_keywords: { type: 'array', items: { type: 'string' }, description: '4-8 target search phrases this post is optimized for' },
+    content_html: {
+      type: 'string',
+      description:
+        'The full article body as semantic HTML fragments only: <section><h2>...</h2><p>...</p></section> repeated ' +
+        'for each section, plus <ul>/<ol>/<li> where useful and <strong>/<em> for emphasis. No <html>, <head>, <body>, ' +
+        'inline styles, class attributes, <script>, or <style> tags. 800-1200 words across 4-6 sections. End with a ' +
+        'section that nudges the reader toward requesting a quote from SHG Designs.',
+    },
+  },
+  required: ['title', 'slug', 'description', 'category', 'seo_keywords', 'content_html'],
+}
 
 // Plain PostgREST client instead of the full supabase-js createClient()
 // deliberately — supabase-js unconditionally spins up a Realtime client on
@@ -73,7 +80,6 @@ const supabase = new PostgrestClient(`${SUPABASE_URL}/rest/v1`, {
     Authorization: `Bearer ${SERVICE_ROLE_KEY}`,
   },
 })
-const anthropic = new Anthropic({ apiKey: ANTHROPIC_API_KEY })
 
 function stripUnsafeHtml(html: string): string {
   return html
@@ -112,7 +118,7 @@ async function main() {
     ...posts.map((p) => `${p.title} (${p.slug})`),
   ]
 
-  const systemPrompt = `You are the SEO content writer for SHG Designs, a Gaborone, Botswana web design and digital \
+  const systemInstruction = `You are the SEO content writer for SHG Designs, a Gaborone, Botswana web design and digital \
 infrastructure agency (a Sesigo Hive Group brand). They build websites, e-commerce stores, and booking sites for \
 Botswana businesses, and bundle in domain registration, business email, and payment gateway integration — including \
 local payment methods like Orange Money and Smega, not just cards.
@@ -127,24 +133,17 @@ pillar that this audience would type into Google.
 Write one new blog post. Pick a topic that is NOT already covered by these existing posts:
 ${coveredTopics.map((t) => `- ${t}`).join('\n')}
 
-Return only the structured fields requested — no extra commentary.`
+Return only JSON matching the requested schema — no extra commentary.`
 
-  const response = await anthropic.messages.parse({
-    model: 'claude-opus-5',
-    max_tokens: 8000,
-    output_config: {
-      effort: 'high',
-      format: zodOutputFormat(BlogPostSchema),
-    },
-    system: systemPrompt,
-    messages: [
-      { role: 'user', content: 'Generate the next SEO blog post now.' },
-    ],
-  })
-
-  const post = response.parsed_output
-  if (!post) {
-    console.error('Model did not return parseable output. stop_reason:', response.stop_reason)
+  let post: BlogPostResult
+  try {
+    post = await generateJson<BlogPostResult>({
+      systemInstruction,
+      prompt: 'Generate the next SEO blog post now.',
+      schema: BLOG_POST_SCHEMA,
+    })
+  } catch (err) {
+    console.error('Model did not return usable output:', err)
     process.exit(1)
   }
 

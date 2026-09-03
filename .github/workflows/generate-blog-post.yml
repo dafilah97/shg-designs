@@ -21,7 +21,7 @@ jobs:
 
       - run: npm run generate-blog
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           # Not sensitive — it's the same public URL already shipped in the
           # browser bundle (see .env.local.example).

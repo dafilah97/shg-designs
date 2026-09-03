@@ -1,6 +1,6 @@
 /**
  * Multi-tenant content run for the Sesigo SEO product: for every active
- * site, writes one new SEO post with Claude and publishes it straight to
+ * site, writes one new SEO post with Gemini and publishes it straight to
  * that site's `generated_posts` rows via the Supabase service role key
  * (bypasses RLS).
  *
@@ -11,9 +11,9 @@
  * traceable to a pillar, and pillars kept in rough balance over time.
  *
  * Run manually with `npm run generate-sesigo-seo-posts`, or on a schedule
- * by a cloud cron routine / GitHub Actions workflow with
- * ANTHROPIC_API_KEY, SUPABASE_SERVICE_ROLE_KEY, and
- * NEXT_PUBLIC_SUPABASE_URL set as real environment variables.
+ * by a cloud cron routine / GitHub Actions workflow with GEMINI_API_KEY,
+ * SUPABASE_SERVICE_ROLE_KEY, and NEXT_PUBLIC_SUPABASE_URL set as real
+ * environment variables.
  *
  * (Distinct from scripts/generate-blog-post.ts, which generates content
  * for SHG Designs' own blog_posts table — this one is multi-tenant, for
@@ -25,10 +25,8 @@
  */
 import fs from 'fs'
 import path from 'path'
-import Anthropic from '@anthropic-ai/sdk'
-import { z } from 'zod'
-import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod'
 import { PostgrestClient } from '@supabase/postgrest-js'
+import { generateJson } from '../lib/gemini'
 
 function loadEnvLocal() {
   const envPath = path.resolve(process.cwd(), '.env.local')
@@ -45,30 +43,43 @@ loadEnvLocal()
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
-const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY
 
-if (!SUPABASE_URL || !SERVICE_ROLE_KEY || !ANTHROPIC_API_KEY) {
+if (!SUPABASE_URL || !SERVICE_ROLE_KEY || !GEMINI_API_KEY) {
   console.error(
-    'Missing required env vars. Need NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY.'
+    'Missing required env vars. Need NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, GEMINI_API_KEY.'
   )
   process.exit(1)
 }
 
-const PostSchema = z.object({
-  title: z.string().describe('SEO-friendly headline, under 70 characters'),
-  slug: z.string().describe('URL slug: lowercase, hyphen-separated, no special characters, derived from the title'),
-  description: z.string().describe('Meta description / intro summary, 140-160 characters'),
-  category: z.string().describe('A short, natural category label for this article'),
-  seo_keywords: z.array(z.string()).describe('4-8 target search phrases this post is optimized for'),
-  content_html: z
-    .string()
-    .describe(
-      'The full article body as semantic HTML fragments only: <section><h2>...</h2><p>...</p></section> repeated ' +
-      'for each section, plus <ul>/<ol>/<li> where useful and <strong>/<em> for emphasis. No <html>, <head>, <body>, ' +
-      'inline styles, class attributes, <script>, or <style> tags. 700-1100 words across 4-6 sections. End with a ' +
-      'section that gives the reader a clear, low-pressure next step relevant to the business.'
-    ),
-})
+type PostResult = {
+  title: string
+  slug: string
+  description: string
+  category: string
+  seo_keywords: string[]
+  content_html: string
+}
+
+const POST_SCHEMA = {
+  type: 'object',
+  properties: {
+    title: { type: 'string', description: 'SEO-friendly headline, under 70 characters' },
+    slug: { type: 'string', description: 'URL slug: lowercase, hyphen-separated, no special characters, derived from the title' },
+    description: { type: 'string', description: 'Meta description / intro summary, 140-160 characters' },
+    category: { type: 'string', description: 'A short, natural category label for this article' },
+    seo_keywords: { type: 'array', items: { type: 'string' }, description: '4-8 target search phrases this post is optimized for' },
+    content_html: {
+      type: 'string',
+      description:
+        'The full article body as semantic HTML fragments only: <section><h2>...</h2><p>...</p></section> repeated ' +
+        'for each section, plus <ul>/<ol>/<li> where useful and <strong>/<em> for emphasis. No <html>, <head>, <body>, ' +
+        'inline styles, class attributes, <script>, or <style> tags. 700-1100 words across 4-6 sections. End with a ' +
+        'section that gives the reader a clear, low-pressure next step relevant to the business.',
+    },
+  },
+  required: ['title', 'slug', 'description', 'category', 'seo_keywords', 'content_html'],
+}
 
 type Site = {
   id: string
@@ -88,7 +99,6 @@ const supabase = new PostgrestClient(`${SUPABASE_URL}/rest/v1`, {
     Authorization: `Bearer ${SERVICE_ROLE_KEY}`,
   },
 })
-const anthropic = new Anthropic({ apiKey: ANTHROPIC_API_KEY })
 
 function stripUnsafeHtml(html: string): string {
   return html
@@ -119,7 +129,7 @@ async function generateForSite(site: Site) {
   const posts = existingPosts ?? []
   const targetPillar = pickWeakestPillar(site.content_pillars, posts)
 
-  const systemPrompt = `You are the SEO content writer for "${site.name}". Business: ${site.business_description}
+  const systemInstruction = `You are the SEO content writer for "${site.name}". Business: ${site.business_description}
 Target audience: ${site.target_audience || 'not specified'}
 Target keywords to draw from: ${site.keywords.join(', ') || 'not specified'}
 ${targetPillar ? `This article MUST serve the content pillar: "${targetPillar}" — pick a specific, realistic search query within that pillar that this audience would type into Google.` : 'Pick a specific, realistic search query this audience would type into Google.'}
@@ -127,22 +137,17 @@ ${targetPillar ? `This article MUST serve the content pillar: "${targetPillar}" 
 Do NOT repeat these already-covered topics:
 ${posts.length ? posts.map((p) => `- ${p.title} (${p.slug})`).join('\n') : '(none yet)'}
 
-Tone: direct, practical, written like a knowledgeable person in this specific industry — no generic filler, no hype. Return only the structured fields requested.`
+Tone: direct, practical, written like a knowledgeable person in this specific industry — no generic filler, no hype. Return only JSON matching the requested schema.`
 
-  const response = await anthropic.messages.parse({
-    model: 'claude-opus-5',
-    max_tokens: 8000,
-    output_config: {
-      effort: 'high',
-      format: zodOutputFormat(PostSchema),
-    },
-    system: systemPrompt,
-    messages: [{ role: 'user', content: 'Generate the next SEO article now.' }],
-  })
-
-  const post = response.parsed_output
-  if (!post) {
-    console.error(`[${site.name}] Model did not return parseable output. stop_reason:`, response.stop_reason)
+  let post: PostResult
+  try {
+    post = await generateJson<PostResult>({
+      systemInstruction,
+      prompt: 'Generate the next SEO article now.',
+      schema: POST_SCHEMA,
+    })
+  } catch (err) {
+    console.error(`[${site.name}] Model did not return usable output:`, err)
     return
   }
 

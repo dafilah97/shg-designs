@@ -1,14 +1,4 @@
-import Anthropic from '@anthropic-ai/sdk'
-import { z } from 'zod'
-import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod'
-
-const PillarsSchema = z.object({
-  pillars: z
-    .array(z.string())
-    .min(3)
-    .max(6)
-    .describe('3-6 short content pillar names (2-5 words each), e.g. "Pricing & Value", "Local Trust & Credibility"'),
-})
+import { generateJson } from '@/lib/gemini'
 
 /**
  * Derives a small set of strategic content pillars for a Sesigo SEO
@@ -26,30 +16,27 @@ export async function generateContentPillars(input: {
   targetAudience: string
   keywords: string[]
 }): Promise<string[]> {
-  const apiKey = process.env.ANTHROPIC_API_KEY
-  if (!apiKey) throw new Error('Missing ANTHROPIC_API_KEY')
-
-  const anthropic = new Anthropic({ apiKey })
-
-  const response = await anthropic.messages.parse({
-    model: 'claude-opus-5',
-    max_tokens: 2000,
-    output_config: {
-      effort: 'medium',
-      format: zodOutputFormat(PillarsSchema),
-    },
-    system:
+  const { pillars } = await generateJson<{ pillars: string[] }>({
+    systemInstruction:
       'You design content strategy for small businesses. Given a business description, its target audience, and ' +
       'target keywords, define 3-6 strategic content pillars: the recurring themes its SEO content should cluster ' +
       'around so every article serves a deliberate purpose instead of being a one-off. Keep each pillar name short ' +
-      'and concrete, specific to this business (not generic marketing-speak).',
-    messages: [
-      {
-        role: 'user',
-        content: `Business: ${input.businessDescription}\nTarget audience: ${input.targetAudience || 'not specified'}\nTarget keywords: ${input.keywords.join(', ') || 'not specified'}`,
+      'and concrete, specific to this business (not generic marketing-speak). Return only JSON.',
+    prompt: `Business: ${input.businessDescription}\nTarget audience: ${input.targetAudience || 'not specified'}\nTarget keywords: ${input.keywords.join(', ') || 'not specified'}`,
+    schema: {
+      type: 'object',
+      properties: {
+        pillars: {
+          type: 'array',
+          minItems: 3,
+          maxItems: 6,
+          items: { type: 'string' },
+          description: '3-6 short content pillar names (2-5 words each), e.g. "Pricing & Value", "Local Trust & Credibility"',
+        },
       },
-    ],
+      required: ['pillars'],
+    },
   })
 
-  return response.parsed_output?.pillars ?? []
+  return pillars ?? []
 }
