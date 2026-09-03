@@ -1,12 +1,17 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
-  Sparkles, FileText, Link2, Zap, Globe, ShieldCheck, Target, ArrowRight,
+  Sparkles, FileText, Link2, Zap, Globe, ShieldCheck, Target, ArrowRight, Check,
 } from 'lucide-react'
 import PageHeader from '@/components/PageHeader'
 import CTABand from '@/components/CTABand'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL } from '@/lib/constants'
+
+// Sesigo SEO's own app (signup/login/dashboard) is a separate product —
+// same multi-tenant engine, its own domain, so account creation doesn't
+// duplicate auth infrastructure that already exists and works there.
+const SESIGO_APP_URL = 'https://sesigo-seo.netlify.app'
 
 export const metadata: Metadata = {
   title: 'Sesigo SEO — AI Content That Writes and Publishes Itself | SHG Designs',
@@ -44,6 +49,33 @@ const FEATURES = [
   { icon: Globe, title: 'Built on your own site', body: "Content publishes directly into your site's own CMS — it's yours, not a third-party widget." },
   { icon: ShieldCheck, title: 'Technical SEO, handled', body: 'Structured data, canonical URLs, and sitemap inclusion on every article, done the same way every time.' },
   { icon: Target, title: 'Guaranteed strategic fit', body: "Every post is tagged to one of your business's content pillars — provably on-strategy, not just AI output." },
+]
+
+const PLANS = [
+  {
+    name: 'Starter',
+    price: 'P350',
+    period: '/month',
+    description: 'One website, one new article a week.',
+    features: ['1 website', '1 article / week', 'Embed on any page', 'Email support'],
+    highlighted: false,
+  },
+  {
+    name: 'Pro',
+    price: 'P650',
+    period: '/month',
+    description: 'For businesses ready to move faster on search.',
+    features: ['1 website', '3 articles / week', 'Embed on any page', 'Priority support', 'Keyword strategy review'],
+    highlighted: true,
+  },
+  {
+    name: 'Agency',
+    price: 'Contact us',
+    period: '',
+    description: 'Managing SEO content for multiple client websites.',
+    features: ['Unlimited websites', 'Custom article volume', 'White-label option', 'Dedicated support'],
+    highlighted: false,
+  },
 ]
 
 const FAQS = [
@@ -85,6 +117,13 @@ export default function SesigoSeoPage() {
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Sesigo SEO' }]}
       />
 
+      <div className="bg-charcoal-950 pb-16 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href={`${SESIGO_APP_URL}/signup`} className="btn-primary flex items-center gap-2">
+          Create your account <ArrowRight className="w-4 h-4" />
+        </a>
+        <a href="#pricing" className="btn-outline">See pricing</a>
+      </div>
+
       {/* How it works */}
       <section className="section-pad bg-charcoal-900">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -122,6 +161,62 @@ export default function SesigoSeoPage() {
         </div>
       </section>
 
+      {/* Pricing */}
+      <section id="pricing" className="section-pad bg-charcoal-900">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="text-amber-500 text-xs font-semibold tracking-widest uppercase">Pricing</span>
+            <h2 className="font-display font-bold text-white text-3xl md:text-4xl mt-3">Simple, per website</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6 items-start">
+            {PLANS.map((plan) => (
+              <div
+                key={plan.name}
+                className={`relative rounded-2xl p-8 border card-hover flex flex-col ${
+                  plan.highlighted
+                    ? 'bg-gradient-to-br from-amber-600/15 to-amber-900/5 border-amber-500/40 lg:scale-105 shadow-glow-amber'
+                    : 'bg-charcoal-900/40 border-charcoal-700'
+                }`}
+              >
+                {plan.highlighted && (
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-amber-600 text-white text-xs font-bold rounded-full">
+                    Most Popular
+                  </span>
+                )}
+                <h3 className="font-display font-bold text-white text-xl mb-1">{plan.name}</h3>
+                <p className="text-charcoal-400 text-sm mb-5">{plan.description}</p>
+                <div className="flex items-baseline gap-1 mb-6">
+                  <span className="font-display font-bold text-white text-3xl">{plan.price}</span>
+                  <span className="text-charcoal-400 text-sm">{plan.period}</span>
+                </div>
+                <ul className="space-y-2.5 mb-8 flex-1">
+                  {plan.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2 text-sm text-charcoal-300">
+                      <Check className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" /> {f}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={plan.name === 'Agency' ? 'https://wa.me/26777338635?text=Hi%20SHG%20Designs%2C%20I%27m%20interested%20in%20the%20Sesigo%20SEO%20Agency%20plan.' : `${SESIGO_APP_URL}/signup`}
+                  target={plan.name === 'Agency' ? '_blank' : undefined}
+                  rel={plan.name === 'Agency' ? 'noopener noreferrer' : undefined}
+                  className={`block text-center px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-200 ${
+                    plan.highlighted
+                      ? 'bg-amber-600 hover:bg-amber-500 text-white'
+                      : 'border border-amber-600 text-amber-500 hover:bg-amber-600 hover:text-white'
+                  }`}
+                >
+                  {plan.name === 'Agency' ? 'Chat on WhatsApp' : 'Create your account'}
+                </a>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-charcoal-500 text-xs mt-8">
+            Prices in Botswana Pula. Starter and Pro include a free trial — no card required to sign up.
+          </p>
+        </div>
+      </section>
+
       {/* Proof */}
       <section className="section-pad bg-charcoal-900 text-center">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -155,11 +250,11 @@ export default function SesigoSeoPage() {
 
       <CTABand
         heading="Want Sesigo SEO running on your site?"
-        body="Tell us about your business on WhatsApp and we'll set up your content strategy and get it running."
+        body="Create your account and set up your content strategy in a couple of minutes — or ask us on WhatsApp first if you'd rather talk it through."
         whatsappMessage="Hi SHG Designs, I'd like to learn more about Sesigo SEO for my website."
-        whatsappLabel="Ask about Sesigo SEO"
-        secondaryLabel="See our pricing"
-        secondaryHref="/pricing"
+        whatsappLabel="Ask on WhatsApp"
+        secondaryLabel="Create your account"
+        secondaryHref={`${SESIGO_APP_URL}/signup`}
       />
     </>
   )
