@@ -2,8 +2,9 @@ import { GoogleGenAI } from '@google/genai'
 
 // Free-tier Gemini model — used across the blog and Sesigo SEO content
 // generators instead of Claude, to avoid Anthropic API cost. Swap this
-// constant if Google renames/retires the model.
-export const GEMINI_MODEL = 'gemini-2.5-flash'
+// constant if Google renames/retires the model (gemini-2.5-flash was
+// retired for new users as of this writing; 3.6-flash is its replacement).
+export const GEMINI_MODEL = 'gemini-3.6-flash'
 
 export function createGeminiClient() {
   const apiKey = process.env.GEMINI_API_KEY
