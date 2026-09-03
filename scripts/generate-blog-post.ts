@@ -10,7 +10,7 @@ import path from 'path'
 import Anthropic from '@anthropic-ai/sdk'
 import { z } from 'zod'
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod'
-import { createClient } from '@supabase/supabase-js'
+import { PostgrestClient } from '@supabase/postgrest-js'
 import { blogPosts as staticBlogPosts } from '../lib/blog'
 import { CONTENT_PILLARS } from '../lib/content-strategy'
 
@@ -60,8 +60,18 @@ const BlogPostSchema = z.object({
     ),
 })
 
-const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
-  auth: { autoRefreshToken: false, persistSession: false },
+// Plain PostgREST client instead of the full supabase-js createClient()
+// deliberately — supabase-js unconditionally spins up a Realtime client on
+// construction, which requires a native WebSocket global (Node 22+) and
+// throws immediately on older Node (e.g. the Node 20 GitHub Actions
+// runner). This script only ever does REST calls, so PostgrestClient
+// (a supabase-js dependency, used directly) does the same job without
+// that constraint on any Node version.
+const supabase = new PostgrestClient(`${SUPABASE_URL}/rest/v1`, {
+  headers: {
+    apikey: SERVICE_ROLE_KEY,
+    Authorization: `Bearer ${SERVICE_ROLE_KEY}`,
+  },
 })
 const anthropic = new Anthropic({ apiKey: ANTHROPIC_API_KEY })
 
