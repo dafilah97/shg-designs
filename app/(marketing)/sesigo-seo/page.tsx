@@ -8,10 +8,10 @@ import CTABand from '@/components/CTABand'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL } from '@/lib/constants'
 
-// Sesigo SEO's own app (signup/login/dashboard) is a separate product —
-// same multi-tenant engine, its own domain, so account creation doesn't
-// duplicate auth infrastructure that already exists and works there.
-const SESIGO_APP_URL = 'https://sesigo-seo.netlify.app'
+// Sesigo SEO's signup/login/dashboard live under /sesigo-seo/* on this
+// same site now (previously a separate sesigo-seo.netlify.app deployment,
+// since consolidated).
+const SESIGO_SIGNUP_URL = '/sesigo-seo/signup'
 
 export const metadata: Metadata = {
   title: 'Sesigo SEO — AI Content That Writes and Publishes Itself | SHG Designs',
@@ -118,7 +118,7 @@ export default function SesigoSeoPage() {
       />
 
       <div className="bg-charcoal-950 pb-16 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href={`${SESIGO_APP_URL}/signup`} className="btn-primary flex items-center gap-2">
+        <a href={SESIGO_SIGNUP_URL} className="btn-primary flex items-center gap-2">
           Create your account <ArrowRight className="w-4 h-4" />
         </a>
         <a href="#pricing" className="btn-outline">See pricing</a>
@@ -197,7 +197,7 @@ export default function SesigoSeoPage() {
                   ))}
                 </ul>
                 <a
-                  href={plan.name === 'Agency' ? 'https://wa.me/26777338635?text=Hi%20SHG%20Designs%2C%20I%27m%20interested%20in%20the%20Sesigo%20SEO%20Agency%20plan.' : `${SESIGO_APP_URL}/signup`}
+                  href={plan.name === 'Agency' ? 'https://wa.me/26777338635?text=Hi%20SHG%20Designs%2C%20I%27m%20interested%20in%20the%20Sesigo%20SEO%20Agency%20plan.' : SESIGO_SIGNUP_URL}
                   target={plan.name === 'Agency' ? '_blank' : undefined}
                   rel={plan.name === 'Agency' ? 'noopener noreferrer' : undefined}
                   className={`block text-center px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-200 ${
@@ -254,7 +254,7 @@ export default function SesigoSeoPage() {
         whatsappMessage="Hi SHG Designs, I'd like to learn more about Sesigo SEO for my website."
         whatsappLabel="Ask on WhatsApp"
         secondaryLabel="Create your account"
-        secondaryHref={`${SESIGO_APP_URL}/signup`}
+        secondaryHref={SESIGO_SIGNUP_URL}
       />
     </>
   )

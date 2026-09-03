@@ -135,15 +135,15 @@ create policy "Public can read projects"
 
 create policy "Authenticated users can insert projects"
   on public.projects for insert
-  with check (auth.role() = 'authenticated');
+  with check (public.is_shg_admin());
 
 create policy "Authenticated users can update projects"
   on public.projects for update
-  using (auth.role() = 'authenticated');
+  using (public.is_shg_admin());
 
 create policy "Authenticated users can delete projects"
   on public.projects for delete
-  using (auth.role() = 'authenticated');
+  using (public.is_shg_admin());
 
 -- Site content: public read, authenticated write
 alter table public.site_content enable row level security;
@@ -153,8 +153,8 @@ create policy "Public can read site content"
 
 create policy "Authenticated users can upsert site content"
   on public.site_content for all
-  using (auth.role() = 'authenticated')
-  with check (auth.role() = 'authenticated');
+  using (public.is_shg_admin())
+  with check (public.is_shg_admin());
 
 -- Client requests: anyone can insert, only authenticated can read/update
 alter table public.client_requests enable row level security;
@@ -165,11 +165,11 @@ create policy "Anyone can submit a request"
 
 create policy "Authenticated users can read requests"
   on public.client_requests for select
-  using (auth.role() = 'authenticated');
+  using (public.is_shg_admin());
 
 create policy "Authenticated users can update request status"
   on public.client_requests for update
-  using (auth.role() = 'authenticated');
+  using (public.is_shg_admin());
 
 -- Blog posts: public read (published only), authenticated read/write all
 alter table public.blog_posts enable row level security;
@@ -180,19 +180,19 @@ create policy "Public can read published blog posts"
 
 create policy "Authenticated users can read all blog posts"
   on public.blog_posts for select
-  using (auth.role() = 'authenticated');
+  using (public.is_shg_admin());
 
 create policy "Authenticated users can insert blog posts"
   on public.blog_posts for insert
-  with check (auth.role() = 'authenticated');
+  with check (public.is_shg_admin());
 
 create policy "Authenticated users can update blog posts"
   on public.blog_posts for update
-  using (auth.role() = 'authenticated');
+  using (public.is_shg_admin());
 
 create policy "Authenticated users can delete blog posts"
   on public.blog_posts for delete
-  using (auth.role() = 'authenticated');
+  using (public.is_shg_admin());
 
 -- Note: the AI content-generation script writes via the Supabase
 -- service_role key (SUPABASE_SERVICE_ROLE_KEY), which bypasses RLS
