@@ -13,6 +13,7 @@ const navLinks = [
 ]
 
 const services = [
+  { label: 'Sesigo SEO', href: '/sesigo-seo' },
   { label: 'Website Design', href: '/services/website-design' },
   { label: 'E-commerce Websites', href: '/services/ecommerce-website' },
   { label: 'Domain Registration', href: '/services/domain-registration' },

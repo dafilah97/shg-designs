@@ -6,6 +6,7 @@ import {
   Loader2, RefreshCw, ExternalLink, Trash2, Sparkles, User, Eye, EyeOff,
 } from 'lucide-react'
 import { createClient } from '@/lib/supabase'
+import { CONTENT_PILLARS } from '@/lib/content-strategy'
 import type { BlogPost } from '@/lib/types'
 
 export default function BlogAdmin() {
@@ -64,6 +65,23 @@ export default function BlogAdmin() {
         </button>
       </div>
 
+      {!loading && posts.length > 0 && (
+        <div className="bg-charcoal-900 border border-charcoal-800 rounded-2xl p-5">
+          <h2 className="text-white font-semibold text-sm mb-3">Content strategy coverage (Sesigo SEO)</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {CONTENT_PILLARS.map((pillar) => {
+              const count = posts.filter((p) => p.pillar === pillar).length
+              return (
+                <div key={pillar} className="flex items-center justify-between gap-3 bg-charcoal-950 border border-charcoal-800 rounded-xl px-4 py-2.5">
+                  <span className="text-charcoal-300 text-xs font-medium">{pillar}</span>
+                  <span className="text-amber-500 text-xs font-semibold flex-shrink-0">{count}</span>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
       {loading ? (
         <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 text-amber-500 animate-spin" /></div>
       ) : posts.length === 0 ? (
@@ -95,6 +113,7 @@ export default function BlogAdmin() {
                 </div>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-charcoal-400 text-xs">
                   <span className="font-medium text-amber-500">{post.category}</span>
+                  {post.pillar && <span>Pillar: {post.pillar}</span>}
                   <span>/blog/{post.slug}</span>
                   <span>{new Date(post.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                 </div>

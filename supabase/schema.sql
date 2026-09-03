@@ -57,12 +57,12 @@ insert into public.site_content (key, value) values
   ('hero_cta_label',   'Request a Quote'),
   ('about_tagline',    'Who We Are'),
   ('about_body',       'SHG Designs is the digital infrastructure division of Sesigo Hive Group — a collective of builders, designers, and strategists obsessed with helping African businesses own their digital presence fully.'),
-  ('contact_email',    'hello@shgdesigns.co.bw'),
-  ('contact_phone',    '+267 71 234 567'),
+  ('contact_email',    'info.sesigohive@gmail.com'),
+  ('contact_phone',    '+267 77338635'),
   ('contact_address',  'Gaborone, Botswana'),
-  ('whatsapp_number',  '26771234567'),
-  ('price_website',    'BWP 1,500'),
-  ('price_domain',     'BWP 150 / year'),
+  ('whatsapp_number',  '26777338635'),
+  ('price_website',    'BWP 1,800'),
+  ('price_domain',     'BWP 200 / year'),
   ('price_email',      'BWP 50 / mailbox/month'),
   ('price_payment',    'BWP 2,500 once-off'),
   ('price_cms',        'BWP 3,000'),
@@ -99,6 +99,11 @@ create table if not exists public.blog_posts (
   title           text not null,
   description     text not null,
   category        text not null default 'Guides',
+  -- Which content pillar (see lib/content-strategy.ts) this post serves —
+  -- the traceable link between an article and the site's actual content
+  -- strategy, so posts aren't just random AI output. Nullable so older
+  -- rows created before this column existed still work.
+  pillar          text,
   content_html    text not null,
   seo_keywords    text[] not null default '{}',
   status          text not null default 'published'
@@ -109,6 +114,10 @@ create table if not exists public.blog_posts (
   created_at      timestamptz not null default now(),
   updated_at      timestamptz not null default now()
 );
+
+-- Safe to re-run against a database where blog_posts already exists from
+-- before this column was added.
+alter table public.blog_posts add column if not exists pillar text;
 
 create trigger blog_posts_updated_at
   before update on public.blog_posts

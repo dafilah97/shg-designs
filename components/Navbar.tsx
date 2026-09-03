@@ -6,6 +6,7 @@ import { Menu, X, Hexagon } from 'lucide-react'
 
 const navLinks = [
   { label: 'Services', href: '/#services' },
+  { label: 'Sesigo SEO', href: '/sesigo-seo' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Portfolio', href: '/#portfolio' },
   { label: 'Blog', href: '/blog' },

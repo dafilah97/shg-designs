@@ -39,6 +39,7 @@ export interface BlogPost {
   title: string
   description: string
   category: string
+  pillar: string | null
   content_html: string
   seo_keywords: string[]
   status: 'draft' | 'published'

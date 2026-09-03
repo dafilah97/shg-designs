@@ -12,6 +12,7 @@ import { z } from 'zod'
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod'
 import { createClient } from '@supabase/supabase-js'
 import { blogPosts as staticBlogPosts } from '../lib/blog'
+import { CONTENT_PILLARS } from '../lib/content-strategy'
 
 function loadEnvLocal() {
   const envPath = path.resolve(process.cwd(), '.env.local')
@@ -78,16 +79,27 @@ async function slugExists(slug: string): Promise<boolean> {
   return !!data
 }
 
+function pickWeakestPillar(existingPosts: { pillar: string | null }[]): string {
+  const counts = new Map<string, number>(CONTENT_PILLARS.map((p) => [p, 0]))
+  for (const post of existingPosts) {
+    if (post.pillar && counts.has(post.pillar)) counts.set(post.pillar, (counts.get(post.pillar) ?? 0) + 1)
+  }
+  return Array.from(counts.entries()).sort((a, b) => a[1] - b[1])[0][0]
+}
+
 async function main() {
   const { data: existingAiPosts } = await supabase
     .from('blog_posts')
-    .select('title, slug')
+    .select('title, slug, pillar')
     .order('created_at', { ascending: false })
     .limit(50)
 
+  const posts = existingAiPosts ?? []
+  const targetPillar = pickWeakestPillar(posts)
+
   const coveredTopics = [
     ...staticBlogPosts.map((p) => `${p.title} (${p.slug})`),
-    ...(existingAiPosts ?? []).map((p) => `${p.title} (${p.slug})`),
+    ...posts.map((p) => `${p.title} (${p.slug})`),
   ]
 
   const systemPrompt = `You are the SEO content writer for SHG Designs, a Gaborone, Botswana web design and digital \
@@ -99,8 +111,10 @@ Audience: small and medium Botswana business owners (retailers, restaurants, ser
 are not technical and are deciding whether/how to get online. Tone: direct, practical, no fluff or hype, similar to \
 a knowledgeable local consultant. Prices are in Botswana Pula (BWP/P).
 
-Write one new blog post that targets a specific, realistic search query this audience would type into Google. Pick \
-a topic that is NOT already covered by these existing posts:
+This article MUST serve the content pillar: "${targetPillar}" — pick a specific, realistic search query within that \
+pillar that this audience would type into Google.
+
+Write one new blog post. Pick a topic that is NOT already covered by these existing posts:
 ${coveredTopics.map((t) => `- ${t}`).join('\n')}
 
 Return only the structured fields requested — no extra commentary.`
@@ -136,6 +150,7 @@ Return only the structured fields requested — no extra commentary.`
       title: post.title,
       description: post.description,
       category: post.category,
+      pillar: targetPillar,
       content_html: stripUnsafeHtml(post.content_html),
       seo_keywords: post.seo_keywords,
       status: 'published',
@@ -150,7 +165,7 @@ Return only the structured fields requested — no extra commentary.`
     process.exit(1)
   }
 
-  console.log(`Published: "${inserted.title}" -> /blog/${inserted.slug}`)
+  console.log(`Published: "${inserted.title}" (pillar: ${targetPillar}) -> /blog/${inserted.slug}`)
 }
 
 main().catch((err) => {
