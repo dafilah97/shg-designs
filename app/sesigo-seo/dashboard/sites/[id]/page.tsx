@@ -4,15 +4,17 @@ import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import {
   Loader2, Copy, Check, Trash2, Eye, EyeOff, Sparkles, User, RefreshCw,
+  MousePointerClick, Percent, Users, Trophy,
 } from 'lucide-react'
 import { createClient } from '@/lib/supabase'
 import { SITE_URL } from '@/lib/constants'
-import type { SesigoSite, SesigoGeneratedPost } from '@/lib/types'
+import type { SesigoSite, SesigoGeneratedPost, SesigoPostEvent } from '@/lib/types'
 
 export default function SiteDetailPage({ params }: { params: { id: string } }) {
   const router = useRouter()
   const [site, setSite] = useState<SesigoSite | null>(null)
   const [posts, setPosts] = useState<SesigoGeneratedPost[]>([])
+  const [events, setEvents] = useState<SesigoPostEvent[]>([])
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
@@ -21,15 +23,17 @@ export default function SiteDetailPage({ params }: { params: { id: string } }) {
   const fetchData = useCallback(async () => {
     setLoading(true)
     const supabase = createClient()
-    const [{ data: siteData }, { data: postsData }] = await Promise.all([
+    const [{ data: siteData }, { data: postsData }, { data: eventsData }] = await Promise.all([
       supabase.from('sites').select('*').eq('id', params.id).maybeSingle(),
       supabase.from('generated_posts').select('*').eq('site_id', params.id).order('created_at', { ascending: false }),
+      supabase.from('post_events').select('*').eq('site_id', params.id),
     ])
     if (!siteData) {
       setNotFound(true)
     } else {
       setSite(siteData)
       setPosts(postsData ?? [])
+      setEvents(eventsData ?? [])
     }
     setLoading(false)
   }, [params.id])
@@ -72,6 +76,28 @@ export default function SiteDetailPage({ params }: { params: { id: string } }) {
     if (res.ok) router.push('/sesigo-seo/dashboard')
   }
 
+  const impressions = events.filter((e) => e.event_type === 'impression').length
+  const clicks = events.filter((e) => e.event_type === 'click').length
+  const views = events.filter((e) => e.event_type === 'view').length
+  const ctr = impressions > 0 ? (clicks / impressions) * 100 : 0
+  const uniqueVisitors = new Set(
+    events.filter((e) => e.event_type === 'view' && e.visitor_id).map((e) => e.visitor_id)
+  ).size
+
+  const postStats = posts
+    .map((post) => {
+      const postEvents = events.filter((e) => e.post_id === post.id)
+      return {
+        post,
+        impressions: postEvents.filter((e) => e.event_type === 'impression').length,
+        clicks: postEvents.filter((e) => e.event_type === 'click').length,
+        views: postEvents.filter((e) => e.event_type === 'view').length,
+      }
+    })
+    .sort((a, b) => (b.views + b.clicks) - (a.views + a.clicks))
+    .filter((s) => s.impressions + s.clicks + s.views > 0)
+    .slice(0, 5)
+
   if (loading) {
     return <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 text-amber-500 animate-spin" /></div>
   }
@@ -95,6 +121,70 @@ export default function SiteDetailPage({ params }: { params: { id: string } }) {
           <Trash2 className="w-4 h-4" /> Remove site
         </button>
       </div>
+
+      {/* Performance */}
+      <div>
+        <h2 className="font-display font-bold text-white text-lg mb-1">Performance</h2>
+        <p className="text-charcoal-400 text-sm mb-4">
+          Widget impressions and clicks on your site, plus visits to the hosted article pages. All-time totals.
+        </p>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="glass-dark rounded-2xl p-5">
+            <div className="flex items-center gap-2 text-charcoal-400 text-xs font-medium mb-2">
+              <Eye className="w-4 h-4 text-amber-500" /> Impressions
+            </div>
+            <div className="font-display text-2xl font-bold text-white">{impressions.toLocaleString()}</div>
+          </div>
+          <div className="glass-dark rounded-2xl p-5">
+            <div className="flex items-center gap-2 text-charcoal-400 text-xs font-medium mb-2">
+              <MousePointerClick className="w-4 h-4 text-amber-500" /> Clicks
+            </div>
+            <div className="font-display text-2xl font-bold text-white">{clicks.toLocaleString()}</div>
+          </div>
+          <div className="glass-dark rounded-2xl p-5">
+            <div className="flex items-center gap-2 text-charcoal-400 text-xs font-medium mb-2">
+              <Percent className="w-4 h-4 text-amber-500" /> Click-through rate
+            </div>
+            <div className="font-display text-2xl font-bold text-white">{ctr.toFixed(1)}%</div>
+          </div>
+          <div className="glass-dark rounded-2xl p-5">
+            <div className="flex items-center gap-2 text-charcoal-400 text-xs font-medium mb-2">
+              <Users className="w-4 h-4 text-amber-500" /> Unique visitors
+            </div>
+            <div className="font-display text-2xl font-bold text-white">{uniqueVisitors.toLocaleString()}</div>
+          </div>
+        </div>
+        {impressions === 0 && clicks === 0 && views === 0 && (
+          <p className="text-charcoal-500 text-xs mt-3">
+            No traffic recorded yet — numbers appear here once the embed is live and getting visits.
+          </p>
+        )}
+      </div>
+
+      {/* Top performing posts */}
+      {postStats.length > 0 && (
+        <div>
+          <h2 className="font-display font-bold text-white text-lg mb-1 flex items-center gap-2">
+            <Trophy className="w-5 h-5 text-amber-500" /> Top performing posts
+          </h2>
+          <p className="text-charcoal-400 text-sm mb-4">Ranked by views and clicks combined.</p>
+          <div className="space-y-2">
+            {postStats.map((s, i) => (
+              <div key={s.post.id} className="flex items-center gap-4 bg-charcoal-900 border border-charcoal-800 rounded-2xl px-4 py-3">
+                <span className="w-7 h-7 rounded-full bg-amber-600/20 border border-amber-600/30 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">
+                  {i + 1}
+                </span>
+                <span className="text-white font-medium text-sm truncate flex-1 min-w-0">{s.post.title}</span>
+                <div className="flex items-center gap-4 text-charcoal-400 text-xs flex-shrink-0">
+                  <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" /> {s.impressions}</span>
+                  <span className="flex items-center gap-1"><MousePointerClick className="w-3.5 h-3.5" /> {s.clicks}</span>
+                  <span className="flex items-center gap-1"><Users className="w-3.5 h-3.5" /> {s.views}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Content strategy */}
       {site.content_pillars.length > 0 && (
@@ -176,6 +266,15 @@ export default function SiteDetailPage({ params }: { params: { id: string } }) {
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-charcoal-400 text-xs">
                     <span className="font-medium text-amber-500">{post.category}</span>
                     <span>{new Date(post.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                    <span className="flex items-center gap-1" title="Impressions">
+                      <Eye className="w-3.5 h-3.5" /> {events.filter((e) => e.post_id === post.id && e.event_type === 'impression').length}
+                    </span>
+                    <span className="flex items-center gap-1" title="Clicks">
+                      <MousePointerClick className="w-3.5 h-3.5" /> {events.filter((e) => e.post_id === post.id && e.event_type === 'click').length}
+                    </span>
+                    <span className="flex items-center gap-1" title="Article views">
+                      <Users className="w-3.5 h-3.5" /> {events.filter((e) => e.post_id === post.id && e.event_type === 'view').length}
+                    </span>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">

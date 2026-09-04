@@ -102,6 +102,39 @@ export default async function HostedPostPage({ params }: { params: { key: string
           <Link href="/sesigo-seo" className="text-amber-500 hover:text-amber-400">SESIGO SEO</Link>
         </p>
       </footer>
+
+      {/*
+        View-tracking beacon. This page is statically cached (revalidate =
+        3600), so tracking can't happen inside the server component itself
+        — it would only fire once per hour, not once per real visit.
+        Reads the key/post id from data-* attributes (React-escaped) rather
+        than interpolating them into the script body, so untrusted post
+        data can never break out of the inline script.
+      */}
+      <script
+        id="sesigo-seo-track"
+        data-key={params.key}
+        data-post-id={post.id}
+        dangerouslySetInnerHTML={{
+          __html: `(function(){try{
+            var s=document.getElementById('sesigo-seo-track');
+            var key=s.getAttribute('data-key');
+            var postId=s.getAttribute('data-post-id');
+            var vid=null;
+            try{vid=localStorage.getItem('sesigo_seo_vid');}catch(e){}
+            if(!vid){
+              vid='v_'+Math.random().toString(36).slice(2)+Date.now().toString(36);
+              try{localStorage.setItem('sesigo_seo_vid',vid);}catch(e){}
+            }
+            var body=JSON.stringify({key:key,post_id:postId,event_type:'view',visitor_id:vid});
+            if(navigator.sendBeacon){
+              navigator.sendBeacon('/api/sesigo-seo/v1/events',new Blob([body],{type:'application/json'}));
+            }else{
+              fetch('/api/sesigo-seo/v1/events',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});
+            }
+          }catch(e){}})();`,
+        }}
+      />
     </div>
   )
 }

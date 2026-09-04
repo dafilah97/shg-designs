@@ -86,6 +86,15 @@ export interface SesigoGeneratedPost {
   updated_at: string
 }
 
+export interface SesigoPostEvent {
+  id: string
+  site_id: string
+  post_id: string
+  event_type: 'impression' | 'click' | 'view'
+  visitor_id: string | null
+  created_at: string
+}
+
 export interface RequestFormData {
   step: number
   name: string

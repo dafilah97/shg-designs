@@ -15,6 +15,34 @@
   var currentScript = document.currentScript;
   var apiOrigin = currentScript ? new URL(currentScript.src).origin : '';
 
+  // Anonymous, per-browser id used only to count unique visitors on the
+  // dashboard's Performance section — no personal data involved.
+  function getVisitorId() {
+    try {
+      var id = localStorage.getItem('sesigo_seo_vid');
+      if (!id) {
+        id = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem('sesigo_seo_vid', id);
+      }
+      return id;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function trackEvent(payload) {
+    if (!apiOrigin) return;
+    try {
+      var body = JSON.stringify(payload);
+      var url = apiOrigin + '/api/sesigo-seo/v1/events';
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, new Blob([body], { type: 'application/json' }));
+      } else {
+        fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
   function injectStyles() {
     if (document.getElementById('sesigo-seo-widget-styles')) return;
     var style = document.createElement('style');
@@ -81,7 +109,10 @@
       readMore.textContent = 'Read full article →';
       // Distinct href, own click target — stopPropagation keeps the card's
       // expand-toggle from also firing when this link is what was clicked.
-      readMore.addEventListener('click', function (e) { e.stopPropagation(); });
+      readMore.addEventListener('click', function (e) {
+        e.stopPropagation();
+        trackEvent({ key: apiKey, event_type: 'click', post_id: post.id, visitor_id: getVisitorId() });
+      });
 
       card.appendChild(category);
       card.appendChild(title);
@@ -100,6 +131,15 @@
     credit.className = 'sesigo-seo-credit';
     credit.innerHTML = 'Powered by <a href="https://sesigohivegroup.co.bw/sesigo-seo" target="_blank" rel="noopener">SESIGO SEO</a>';
     container.appendChild(credit);
+
+    // One batched impression event for every post shown, rather than one
+    // request per card.
+    trackEvent({
+      key: apiKey,
+      event_type: 'impression',
+      post_ids: posts.map(function (p) { return p.id; }),
+      visitor_id: getVisitorId(),
+    });
   }
 
   function init() {
