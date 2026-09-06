@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: 'SHG Designs',
   },
   robots: { index: true, follow: true },
-  verification: { google: 's3ZjUN-HYQmacQkS08v-Q3ta7c-_btqlfvYdkAsSvh0' },
+  verification: { google: ['s3ZjUN-HYQmacQkS08v-Q3ta7c-_btqlfvYdkAsSvh0', 'ZznuW5I68iqaP2rGvAQLLpkgziE9l2KArqv8qwuC-GM'] },
 }
 
 const businessSchema = {
