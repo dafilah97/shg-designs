@@ -118,7 +118,7 @@ function pickWeakestPillar(pillars: string[], existingPosts: { pillar: string | 
   return Array.from(counts.entries()).sort((a, b) => a[1] - b[1])[0][0]
 }
 
-async function generateForSite(site: Site) {
+async function generateForSite(site: Site): Promise<boolean> {
   const { data: existingPosts } = await supabase
     .from('generated_posts')
     .select('title, slug, pillar')
@@ -148,7 +148,7 @@ Tone: direct, practical, written like a knowledgeable person in this specific in
     })
   } catch (err) {
     console.error(`[${site.name}] Model did not return usable output:`, err)
-    return
+    return false
   }
 
   let slug = post.slug.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
@@ -176,10 +176,11 @@ Tone: direct, practical, written like a knowledgeable person in this specific in
 
   if (error) {
     console.error(`[${site.name}] Failed to insert post:`, error.message)
-    return
+    return false
   }
 
   console.log(`[${site.name}] Published: "${post.title}" (pillar: ${targetPillar ?? 'none'})`)
+  return true
 }
 
 async function main() {
@@ -202,12 +203,21 @@ async function main() {
 
   // Sequential, not parallel — keeps API rate limits predictable and
   // per-site failures isolated (one bad site doesn't abort the batch).
+  const failed: string[] = []
   for (const site of sites as Site[]) {
     try {
-      await generateForSite(site)
+      if (!(await generateForSite(site))) failed.push(site.name)
     } catch (err) {
       console.error(`[${site.name}] Unexpected error:`, err)
+      failed.push(site.name)
     }
+  }
+
+  // Fail the run (red in GitHub Actions) if any site got no post, so
+  // silent content gaps show up instead of hiding behind a green check.
+  if (failed.length) {
+    console.error(`No post generated for ${failed.length}/${sites.length} site(s): ${failed.join(', ')}`)
+    process.exit(1)
   }
 }
 

@@ -23,16 +23,42 @@ export async function generateJson<T>(params: {
   schema: Record<string, unknown>
 }): Promise<T> {
   const ai = createGeminiClient()
-  const response = await ai.models.generateContent({
-    model: GEMINI_MODEL,
-    contents: params.prompt,
-    config: {
-      systemInstruction: params.systemInstruction,
-      responseMimeType: 'application/json',
-      responseSchema: params.schema,
-    },
-  })
+  const response = await withRetry(() =>
+    ai.models.generateContent({
+      model: GEMINI_MODEL,
+      contents: params.prompt,
+      config: {
+        systemInstruction: params.systemInstruction,
+        responseMimeType: 'application/json',
+        responseSchema: params.schema,
+      },
+    })
+  )
   const text = response.text
   if (!text) throw new Error('Gemini returned no text content')
   return JSON.parse(text) as T
+}
+
+// The free-tier model regularly returns 503 "high demand" / 429 for a few
+// minutes at a time — without retries, most weekly runs were losing posts.
+const RETRY_DELAYS_MS = [15_000, 30_000, 60_000, 120_000, 240_000]
+
+function isTransient(err: unknown): boolean {
+  const status = (err as { status?: number })?.status
+  if (status === 429 || status === 500 || status === 502 || status === 503 || status === 504) return true
+  const msg = String((err as Error)?.message ?? err)
+  return /"code":\s*(429|500|502|503|504)|UNAVAILABLE|RESOURCE_EXHAUSTED|high demand|ECONNRESET|ETIMEDOUT|fetch failed/i.test(msg)
+}
+
+async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fn()
+    } catch (err) {
+      if (attempt >= RETRY_DELAYS_MS.length || !isTransient(err)) throw err
+      const delay = RETRY_DELAYS_MS[attempt]
+      console.warn(`Gemini transient error (attempt ${attempt + 1}), retrying in ${delay / 1000}s...`)
+      await new Promise((r) => setTimeout(r, delay))
+    }
+  }
 }
