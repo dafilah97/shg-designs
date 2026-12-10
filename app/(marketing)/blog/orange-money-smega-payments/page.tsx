@@ -37,7 +37,7 @@ export default function OrangeMoneySmegaPost() {
         }}
       />
       <BlogPostLayout
-        eyebrow="Payments"
+        category="Payments"
         title="How to Accept Orange Money & Smega Payments on Your Website"
         intro="If your website only accepts card payments, you're asking Botswana customers to change how they already pay just to buy from you. Here's what's involved in fixing that."
         ctaMessage="Hi SHG Designs, I'd like to accept Orange Money/Smega payments on my website."
@@ -58,10 +58,10 @@ export default function OrangeMoneySmegaPost() {
           <div className="mt-4">
             <BlogList
               items={[
-                <><strong className="text-white">Choosing the right payment gateway or aggregator</strong> that supports Orange Money and/or Smega alongside standard card processing.</>,
-                <><strong className="text-white">Setting up a merchant account</strong> with the relevant provider(s).</>,
-                <><strong className="text-white">Building the checkout flow</strong> so a customer can select mobile money, confirm on their phone, and get an instant order confirmation — without the process feeling clunky or untrustworthy.</>,
-                <><strong className="text-white">Testing thoroughly</strong>, since payment failures are one of the fastest ways to lose a sale and a customer&rsquo;s trust.</>,
+                <><strong className="text-brand-950">Choosing the right payment gateway or aggregator</strong> that supports Orange Money and/or Smega alongside standard card processing.</>,
+                <><strong className="text-brand-950">Setting up a merchant account</strong> with the relevant provider(s).</>,
+                <><strong className="text-brand-950">Building the checkout flow</strong> so a customer can select mobile money, confirm on their phone, and get an instant order confirmation — without the process feeling clunky or untrustworthy.</>,
+                <><strong className="text-brand-950">Testing thoroughly</strong>, since payment failures are one of the fastest ways to lose a sale and a customer&rsquo;s trust.</>,
               ]}
             />
           </div>
@@ -88,11 +88,11 @@ export default function OrangeMoneySmegaPost() {
 
         <section>
           <BlogH2>Ready to accept payments the way your customers actually pay?</BlogH2>
-          <p className="text-charcoal-300 text-base leading-relaxed">
+          <p className="text-lg leading-relaxed text-charcoal-700">
             SHG Designs builds payment gateway integration — including local rails like Orange Money and Smega —
             directly into your website or online store. Chat with us on WhatsApp to talk through what your business
             needs, or see our{' '}
-            <Link href="/services/payment-gateway-integration" className="text-amber-500 hover:text-amber-400 underline">
+            <Link href="/services/payment-gateway-integration" className="link">
               payment gateway integration service
             </Link>
             .

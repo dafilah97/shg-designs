@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import JsonLd from '@/components/JsonLd'
+import { BUSINESS, HOURS } from '@/lib/business'
 import { SITE_URL } from '@/lib/constants'
 import './globals.css'
 
@@ -37,16 +38,25 @@ const businessSchema = {
   },
   areaServed: ['Botswana', 'Africa'],
   priceRange: 'P1800 - P6500',
+  image: `${SITE_URL}/brand/shg-mark.png`,
+  logo: `${SITE_URL}/brand/shg-mark.png`,
+  hasMap: BUSINESS.mapsUrl,
+  openingHoursSpecification: HOURS.filter((h) => h.opens).map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.day,
+    opens: h.opens,
+    closes: h.closes,
+  })),
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
         <JsonLd data={businessSchema} />

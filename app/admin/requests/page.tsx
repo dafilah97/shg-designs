@@ -9,7 +9,7 @@ import { createClient } from '@/lib/supabase'
 import type { ClientRequest } from '@/lib/types'
 
 const STATUS_STYLES: Record<ClientRequest['status'], string> = {
-  new: 'bg-amber-600/20 border-amber-600/30 text-amber-400',
+  new: 'bg-brand-600/20 border-brand-600/30 text-brand-400',
   in_progress: 'bg-blue-600/20 border-blue-600/30 text-blue-400',
   completed: 'bg-green-600/20 border-green-600/30 text-green-400',
   archived: 'bg-charcoal-700/40 border-charcoal-600/30 text-charcoal-500',
@@ -101,7 +101,7 @@ export default function RequestsAdmin() {
               key={s}
               onClick={() => setFilter(s)}
               className={`px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
-                filter === s ? 'bg-amber-600 text-white' : 'bg-charcoal-900 border border-charcoal-800 text-charcoal-400 hover:border-amber-600/30 hover:text-charcoal-200'
+                filter === s ? 'bg-brand-600 text-white' : 'bg-charcoal-900 border border-charcoal-800 text-charcoal-400 hover:border-brand-600/30 hover:text-charcoal-200'
               }`}
             >
               {s === 'all' ? 'All' : STATUS_LABELS[s]} <span className="ml-1 opacity-70">({counts[s]})</span>
@@ -111,7 +111,7 @@ export default function RequestsAdmin() {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 text-amber-500 animate-spin" /></div>
+        <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 text-brand-500 animate-spin" /></div>
       ) : filtered.length === 0 ? (
         <div className="rounded-2xl bg-charcoal-900 border border-charcoal-800 p-16 text-center text-charcoal-400">
           No requests match your current filter.
@@ -138,7 +138,7 @@ export default function RequestsAdmin() {
                     </div>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-charcoal-400 text-xs">
                       <span className="flex items-center gap-1"><Mail className="w-3.5 h-3.5" />{req.email}</span>
-                      <span className="font-medium text-amber-500">{req.service}</span>
+                      <span className="font-medium text-brand-500">{req.service}</span>
                       <span>{new Date(req.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                     </div>
                   </div>
@@ -152,25 +152,25 @@ export default function RequestsAdmin() {
                   <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
                     {req.phone && (
                       <div className="flex items-center gap-2 text-charcoal-300">
-                        <Phone className="w-4 h-4 text-amber-500" />
+                        <Phone className="w-4 h-4 text-brand-500" />
                         <span>{req.phone}</span>
                       </div>
                     )}
                     {req.company && (
                       <div className="flex items-center gap-2 text-charcoal-300">
-                        <Building2 className="w-4 h-4 text-amber-500" />
+                        <Building2 className="w-4 h-4 text-brand-500" />
                         <span>{req.company}</span>
                       </div>
                     )}
                     {req.budget && (
                       <div className="flex items-center gap-2 text-charcoal-300">
-                        <DollarSign className="w-4 h-4 text-amber-500" />
+                        <DollarSign className="w-4 h-4 text-brand-500" />
                         <span>{req.budget}</span>
                       </div>
                     )}
                     {req.timeline && (
                       <div className="flex items-center gap-2 text-charcoal-300">
-                        <Clock className="w-4 h-4 text-amber-500" />
+                        <Clock className="w-4 h-4 text-brand-500" />
                         <span>{req.timeline}</span>
                       </div>
                     )}
@@ -192,7 +192,7 @@ export default function RequestsAdmin() {
                         onClick={() => updateStatus(req.id, s)}
                         disabled={req.status === s || updating === req.id}
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-200 disabled:opacity-40 ${
-                          req.status === s ? STATUS_STYLES[s] : 'bg-charcoal-800 border-charcoal-700 text-charcoal-400 hover:border-amber-600/30'
+                          req.status === s ? STATUS_STYLES[s] : 'bg-charcoal-800 border-charcoal-700 text-charcoal-400 hover:border-brand-600/30'
                         }`}
                       >
                         {updating === req.id ? <Loader2 className="w-3 h-3 animate-spin inline" /> : STATUS_LABELS[s]}
@@ -200,7 +200,7 @@ export default function RequestsAdmin() {
                     ))}
                     <a
                       href={`mailto:${req.email}?subject=Re: Your SHG Designs Request`}
-                      className="ml-auto flex items-center gap-1.5 px-4 py-1.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold rounded-lg transition-all duration-200"
+                      className="ml-auto flex items-center gap-1.5 px-4 py-1.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-lg transition-all duration-200"
                     >
                       <Mail className="w-3.5 h-3.5" /> Reply via Email
                     </a>

@@ -38,11 +38,11 @@ export default function Sidebar() {
       <div className="px-6 py-5 border-b border-charcoal-800">
         <div className="flex items-center gap-2.5">
           <div className="relative">
-            <Hexagon className="w-8 h-8 text-amber-500 fill-amber-600/20" strokeWidth={1.5} />
-            <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-amber-300 font-display">SHG</span>
+            <Hexagon className="w-8 h-8 text-brand-500 fill-brand-600/20" strokeWidth={1.5} />
+            <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-brand-300 font-display">SHG</span>
           </div>
           <div className="leading-none">
-            <span className="block text-base font-bold text-white font-display">SHG <span className="text-gradient">Designs</span></span>
+            <span className="block text-base font-bold text-white font-display">SHG <span className="text-brand-300">Designs</span></span>
             <span className="block text-[9px] text-charcoal-500 tracking-widest uppercase">Admin Panel</span>
           </div>
         </div>
@@ -60,13 +60,13 @@ export default function Sidebar() {
               onClick={() => setMobileOpen(false)}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 group ${
                 active
-                  ? 'bg-amber-600/20 text-amber-400 border border-amber-600/30'
+                  ? 'bg-brand-600/20 text-brand-400 border border-brand-600/30'
                   : 'text-charcoal-400 hover:text-white hover:bg-charcoal-800'
               }`}
             >
-              <Icon className={`w-5 h-5 flex-shrink-0 ${active ? 'text-amber-500' : 'text-charcoal-500 group-hover:text-charcoal-300'}`} />
+              <Icon className={`w-5 h-5 flex-shrink-0 ${active ? 'text-brand-500' : 'text-charcoal-500 group-hover:text-charcoal-300'}`} />
               {item.label}
-              {active && <ChevronRight className="w-4 h-4 ml-auto text-amber-500" />}
+              {active && <ChevronRight className="w-4 h-4 ml-auto text-brand-500" />}
             </Link>
           )
         })}
@@ -104,8 +104,8 @@ export default function Sidebar() {
       {/* Mobile header bar */}
       <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-charcoal-900 border-b border-charcoal-800 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Hexagon className="w-7 h-7 text-amber-500 fill-amber-600/20" strokeWidth={1.5} />
-          <span className="font-display font-bold text-white text-base">SHG <span className="text-gradient">Admin</span></span>
+          <Hexagon className="w-7 h-7 text-brand-500 fill-brand-600/20" strokeWidth={1.5} />
+          <span className="font-display font-bold text-white text-base">SHG <span className="text-brand-300">Admin</span></span>
         </div>
         <button onClick={() => setMobileOpen(true)} className="p-1.5 text-charcoal-400 hover:text-white">
           <Menu className="w-5 h-5" />

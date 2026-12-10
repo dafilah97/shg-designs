@@ -30,7 +30,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid email address.' }, { status: 400 })
   }
 
-  const { data, error } = await supabase.from('client_requests').insert([{
+  // No .select() here: visitors may insert requests but not read them, so
+  // asking for the new row back makes the database reject the insert.
+  const { error } = await supabase.from('client_requests').insert([{
     name: name.trim(),
     email: email.trim().toLowerCase(),
     phone: phone?.trim() || null,
@@ -40,8 +42,8 @@ export async function POST(request: Request) {
     timeline: timeline || null,
     message: message?.trim() || null,
     status: 'new',
-  }]).select().single()
+  }])
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-  return NextResponse.json(data, { status: 201 })
+  return NextResponse.json({ ok: true }, { status: 201 })
 }

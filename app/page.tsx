@@ -1,25 +1,30 @@
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/sections/Hero'
-import About from '@/components/sections/About'
+import Work from '@/components/sections/Work'
 import Services from '@/components/sections/Services'
-import Portfolio from '@/components/sections/Portfolio'
-import RequestForm from '@/components/sections/RequestForm'
+import Process from '@/components/sections/Process'
+import Contact from '@/components/sections/Contact'
 import Footer from '@/components/Footer'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import { getServicePrices } from '@/lib/prices'
 
+export const revalidate = 300
+
 export default async function Home() {
   const prices = await getServicePrices()
+
   return (
-    <main className="relative overflow-x-hidden">
+    <>
       <Navbar />
-      <Hero />
-      <About />
-      <Services prices={prices} />
-      <Portfolio />
-      <RequestForm />
+      <main>
+        <Hero prices={prices} />
+        <Work />
+        <Services prices={prices} />
+        <Process prices={prices} />
+        <Contact />
+      </main>
       <Footer />
       <WhatsAppButton />
-    </main>
+    </>
   )
 }

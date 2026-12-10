@@ -23,7 +23,7 @@ export default async function AdminDashboard() {
   const stats = await getStats()
 
   const statCards = [
-    { label: 'Total Projects', value: stats.totalProjects, icon: FolderKanban, color: 'text-amber-500', bg: 'bg-amber-600/10 border-amber-600/20' },
+    { label: 'Total Projects', value: stats.totalProjects, icon: FolderKanban, color: 'text-brand-500', bg: 'bg-brand-600/10 border-brand-600/20' },
     { label: 'Featured Projects', value: stats.featuredProjects, icon: Globe, color: 'text-orange-400', bg: 'bg-orange-600/10 border-orange-600/20' },
     { label: 'Total Requests', value: stats.totalRequests, icon: MessageSquare, color: 'text-yellow-400', bg: 'bg-yellow-600/10 border-yellow-600/20' },
     { label: 'Site Uptime', value: '99.9%', icon: TrendingUp, color: 'text-green-400', bg: 'bg-green-600/10 border-green-600/20' },
@@ -66,10 +66,10 @@ export default async function AdminDashboard() {
                 <a
                   key={action.href}
                   href={action.href}
-                  className="flex items-start gap-4 p-4 rounded-xl bg-charcoal-900 border border-charcoal-800 hover:border-amber-600/30 hover:bg-charcoal-800 transition-all duration-200 group"
+                  className="flex items-start gap-4 p-4 rounded-xl bg-charcoal-900 border border-charcoal-800 hover:border-brand-600/30 hover:bg-charcoal-800 transition-all duration-200 group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-amber-600/10 border border-amber-600/20 flex items-center justify-center flex-shrink-0 group-hover:bg-amber-600/20">
-                    <Icon className="w-5 h-5 text-amber-500" />
+                  <div className="w-10 h-10 rounded-xl bg-brand-600/10 border border-brand-600/20 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-600/20">
+                    <Icon className="w-5 h-5 text-brand-500" />
                   </div>
                   <div>
                     <div className="text-white font-medium text-sm">{action.label}</div>
@@ -85,7 +85,7 @@ export default async function AdminDashboard() {
         <div className="lg:col-span-3">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display font-semibold text-white text-lg">Recent Requests</h2>
-            <a href="/admin/requests" className="text-amber-500 hover:text-amber-400 text-sm font-medium transition-colors">
+            <a href="/admin/requests" className="text-brand-500 hover:text-brand-400 text-sm font-medium transition-colors">
               View all →
             </a>
           </div>
@@ -99,7 +99,7 @@ export default async function AdminDashboard() {
                 <div key={req.id} className="flex items-center justify-between px-4 py-3.5">
                   <div className="flex items-center gap-3">
                     {req.status === 'new' ? (
-                      <AlertCircle className="w-4 h-4 text-amber-500 flex-shrink-0" />
+                      <AlertCircle className="w-4 h-4 text-brand-500 flex-shrink-0" />
                     ) : (
                       <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
                     )}

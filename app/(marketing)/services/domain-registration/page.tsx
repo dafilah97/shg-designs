@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Server } from 'lucide-react'
 import ServicePageContent from '@/components/ServicePageContent'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL } from '@/lib/constants'
@@ -34,26 +33,23 @@ export default function DomainRegistrationPage() {
       />
       <ServicePageContent
         data={{
-          eyebrow: 'Domain Registration',
-          title: 'Your business, your domain — done right the first time',
-          subheadline:
-            'Whether it’s a .co.bw or a .com, we register it, configure it, and connect it to your website and email so there’s nothing left for you to figure out.',
-          icon: Server,
+          name: 'Domain registration',
+          title: 'Register your .co.bw or .com domain',
+          subheadline: 'We register the name, set it up and connect it to your website and email.',
           priceKey: 'domain',
           whyChoose: [
-            'We handle the technical setup (DNS, hosting connection) so nothing breaks later',
-            'Advice on .co.bw vs .com for your specific business',
-            'Bundled with website and email so everything works together from day one',
+            'Not sure whether to choose .co.bw or .com? Tell us who your customers are and we will advise.',
+            'We remind you before the name is due for renewal.',
           ],
           included: [
-            'Domain search & registration',
-            'DNS configuration',
-            'Connection to your website/email',
+            'Name search and registration',
+            'DNS setup',
+            'Connection to your website and email',
             'Renewal reminders',
           ],
-          ctaLabel: 'Ask us about your domain on WhatsApp',
+          ctaLabel: 'Ask about a domain on WhatsApp',
           ctaMessage: "Hi SHG Designs, I'd like help registering a domain.",
-          relatedLink: { label: '.co.bw vs .com — read our full guide', href: '/blog/co-bw-vs-com' },
+          relatedLink: { label: 'Read our guide to .co.bw and .com', href: '/blog/co-bw-vs-com' },
         }}
       />
     </>

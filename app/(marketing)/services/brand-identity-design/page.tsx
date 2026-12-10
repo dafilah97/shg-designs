@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Palette } from 'lucide-react'
 import ServicePageContent from '@/components/ServicePageContent'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL } from '@/lib/constants'
@@ -34,25 +33,22 @@ export default function BrandIdentityPage() {
       />
       <ServicePageContent
         data={{
-          eyebrow: 'Brand Identity Design',
-          title: 'A brand that looks as good as your business is',
-          subheadline:
-            'Logo, colours, and the basics that make your business look consistent everywhere customers find you.',
-          icon: Palette,
+          name: 'Logo and brand identity',
+          title: 'Logo and brand design',
+          subheadline: 'A logo, a set of colours and simple rules for using them on your website, social media and print.',
           priceKey: 'brand',
           whyChoose: [
-            'Designed to work with your new website from the start, not as an afterthought',
-            'Simple, usable brand basics — not a 40-page guideline document you’ll never open',
+            'We keep the guide short, so you and your printer will actually use it.',
+            'If we are building your website too, we design both together.',
           ],
           included: [
             'Logo design',
             'Colour palette',
-            'Basic usage guide',
+            'Short usage guide',
             'Source files',
           ],
-          ctaLabel: 'Start your brand on WhatsApp',
+          ctaLabel: 'Ask about a logo on WhatsApp',
           ctaMessage: "Hi SHG Designs, I'd like a quote for brand identity design.",
-          relatedLink: { label: 'See our pricing', href: '/pricing' },
         }}
       />
     </>

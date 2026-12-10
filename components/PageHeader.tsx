@@ -1,51 +1,34 @@
 import Link from 'next/link'
-import { ChevronRight } from 'lucide-react'
 
 type Crumb = { label: string; href?: string }
 
 export default function PageHeader({
-  eyebrow,
   title,
   description,
   breadcrumbs,
+  children,
 }: {
-  eyebrow: string
   title: React.ReactNode
   description?: string
   breadcrumbs?: Crumb[]
+  children?: React.ReactNode
 }) {
   return (
-    <section className="relative bg-charcoal-950 overflow-hidden pt-16 pb-14 md:pt-20 md:pb-18">
-      <div className="absolute inset-0 hex-bg opacity-40" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-amber-900/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {breadcrumbs && breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-1.5 text-xs text-charcoal-400 mb-6">
+    <section className="bg-brand-800 text-white">
+      <div className="wrap pt-8 pb-12 md:pb-16">
+        {breadcrumbs && (
+          <nav aria-label="Breadcrumb" className="flex flex-wrap gap-x-2 text-sm text-brand-200 mb-8 md:mb-12">
             {breadcrumbs.map((crumb, i) => (
-              <span key={crumb.label} className="flex items-center gap-1.5">
-                {i > 0 && <ChevronRight className="w-3 h-3 text-charcoal-600" />}
-                {crumb.href ? (
-                  <Link href={crumb.href} className="hover:text-amber-400 transition-colors">
-                    {crumb.label}
-                  </Link>
-                ) : (
-                  <span className="text-charcoal-300">{crumb.label}</span>
-                )}
+              <span key={crumb.label}>
+                {i > 0 && <span aria-hidden="true" className="mr-2">/</span>}
+                {crumb.href ? <Link href={crumb.href} className="hover:text-white underline underline-offset-4">{crumb.label}</Link> : crumb.label}
               </span>
             ))}
           </nav>
         )}
-
-        <span className="inline-block text-amber-500 text-sm font-semibold tracking-widest uppercase mb-3">
-          {eyebrow}
-        </span>
-        <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-5">
-          {title}
-        </h1>
-        {description && (
-          <p className="text-charcoal-300 text-lg leading-relaxed max-w-2xl mx-auto">{description}</p>
-        )}
+        <h1 className="title max-w-4xl">{title}</h1>
+        {description && <p className="mt-5 max-w-2xl text-lg text-brand-100">{description}</p>}
+        {children}
       </div>
     </section>
   )

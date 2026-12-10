@@ -49,7 +49,7 @@ export default function NewSitePage() {
         <p className="text-charcoal-400 mt-1">Tell us about the business so the AI can write content that actually fits.</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="glass-dark rounded-2xl p-8 space-y-5">
+      <form onSubmit={handleSubmit} className="panel rounded-2xl p-8 space-y-5">
         <div>
           <label className="block text-charcoal-300 text-sm font-medium mb-1.5">Business / site name *</label>
           <input required value={name} onChange={(e) => setName(e.target.value)} className="input-field" placeholder="e.g. Veetro's Restaurant" />
@@ -101,7 +101,7 @@ export default function NewSitePage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full flex items-center justify-center gap-2 py-3 bg-amber-600 hover:bg-amber-500 disabled:opacity-60 text-white font-semibold rounded-xl transition-all duration-200 shadow-glow-amber"
+          className="w-full flex items-center justify-center gap-2 py-3 bg-brand-600 hover:bg-brand-500 disabled:opacity-60 text-white font-semibold rounded-xl transition-all duration-200 shadow-glow-amber"
         >
           {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Sparkles className="w-5 h-5" />}
           {loading ? 'Setting up…' : 'Create site'}

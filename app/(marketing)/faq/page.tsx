@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageHeader from '@/components/PageHeader'
 import CTABand from '@/components/CTABand'
+import QuestionList from '@/components/QuestionList'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL } from '@/lib/constants'
 
@@ -25,11 +26,11 @@ const faqs = [
       <>
         Packages start from P1,800 for a focused landing site, with most businesses landing in the
         P3,500–P6,500 range once domain, email, and CMS are included. See our full{' '}
-        <Link href="/blog/website-cost-botswana" className="text-amber-500 hover:text-amber-400 underline">
+        <Link href="/blog/website-cost-botswana" className="link">
           pricing guide
         </Link>{' '}
         and{' '}
-        <Link href="/pricing" className="text-amber-500 hover:text-amber-400 underline">
+        <Link href="/pricing" className="link">
           pricing page
         </Link>{' '}
         for details.
@@ -42,14 +43,14 @@ const faqs = [
   },
   {
     q: 'Do you handle my domain and email too?',
-    a: 'Yes — domain registration (.co.bw or .com), business email, and website are handled by one team, so nothing falls between the cracks.',
+    a: 'Yes. One team handles your domain (.co.bw or .com), business email and website.',
   },
   {
     q: 'Can I accept Orange Money or Smega payments on my site?',
     a: (
       <>
-        Yes, we integrate local payment rails alongside standard card payments — see our guide on{' '}
-        <Link href="/blog/orange-money-smega-payments" className="text-amber-500 hover:text-amber-400 underline">
+        Yes. We set up Orange Money and Smega alongside card payments. See our guide to{' '}
+        <Link href="/blog/orange-money-smega-payments" className="link">
           accepting Orange Money & Smega online
         </Link>
         .
@@ -58,7 +59,7 @@ const faqs = [
   },
   {
     q: 'What if I only need one service (e.g. just a domain, or just email)?',
-    a: "That's fine — every service is available on its own, though most clients save by bundling.",
+    a: "That's fine. Every service is available on its own, though most clients save by bundling.",
   },
   {
     q: 'Do you offer ongoing support after launch?',
@@ -66,7 +67,7 @@ const faqs = [
   },
   {
     q: 'Do you offer payment plans?',
-    a: 'Ask us on WhatsApp — we can discuss options depending on the size of the project.',
+    a: 'Ask us on WhatsApp. We can discuss options depending on the size of the project.',
   },
   {
     q: 'Where are you based?',
@@ -86,7 +87,7 @@ const faqSchemaText = [
   },
   {
     q: 'Do you handle my domain and email too?',
-    a: 'Yes - domain registration (.co.bw or .com), business email, and website are handled by one team, so nothing falls between the cracks.',
+    a: 'Yes. One team handles your domain (.co.bw or .com), business email and website.',
   },
   {
     q: 'Can I accept Orange Money or Smega payments on my site?',
@@ -94,7 +95,7 @@ const faqSchemaText = [
   },
   {
     q: 'What if I only need one service (e.g. just a domain, or just email)?',
-    a: "That's fine - every service is available on its own, though most clients save by bundling.",
+    a: "That's fine. Every service is available on its own, though most clients save by bundling.",
   },
   {
     q: 'Do you offer ongoing support after launch?',
@@ -102,7 +103,7 @@ const faqSchemaText = [
   },
   {
     q: 'Do you offer payment plans?',
-    a: 'Ask us on WhatsApp - we can discuss options depending on the size of the project.',
+    a: 'Ask us on WhatsApp. We can discuss options depending on the size of the project.',
   },
   {
     q: 'Where are you based?',
@@ -126,26 +127,20 @@ export default function FaqPage() {
       />
 
       <PageHeader
-        eyebrow="FAQ"
         title="Frequently asked questions"
-        description="Straight answers about pricing, timelines, and how we work with Botswana businesses."
+        description="Prices, timelines and how we work."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]}
       />
 
-      <section className="section-pad bg-charcoal-950">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          {faqs.map(({ q, a }) => (
-            <div key={q} className="glass-dark rounded-2xl p-6">
-              <h2 className="font-display font-semibold text-white text-lg mb-2">{q}</h2>
-              <p className="text-charcoal-300 text-sm leading-relaxed">{a}</p>
-            </div>
-          ))}
+      <section className="bg-white">
+        <div className="wrap section">
+          <QuestionList items={faqs} />
         </div>
       </section>
 
       <CTABand
         heading="Still have questions?"
-        body="We're happy to talk through your specific project on WhatsApp — no obligation."
+        body="Ask us on WhatsApp. It costs nothing to ask."
         whatsappMessage="Hi SHG Designs, I have a question before getting a quote."
       />
     </>

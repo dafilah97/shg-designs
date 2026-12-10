@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Globe } from 'lucide-react'
 import ServicePageContent from '@/components/ServicePageContent'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL } from '@/lib/constants'
@@ -35,27 +34,23 @@ export default function WebsiteDesignPage() {
       />
       <ServicePageContent
         data={{
-          eyebrow: 'Website Design',
-          title: 'Website design in Gaborone that actually drives business',
-          subheadline:
-            'We build sites for Botswana businesses, not templates dropped in from somewhere else. Fast to launch, easy to manage, built to bring in leads.',
-          icon: Globe,
+          name: 'Website design',
+          title: 'Website design in Gaborone',
+          subheadline: 'A website that works on a phone, loads quickly and makes it easy for customers to contact you. We design it, build it and put it live.',
           priceKey: 'website',
           whyChoose: [
-            'Local team, local understanding — we know what Batswana customers expect from a business website',
-            'Mobile-first design (most of your customers are finding you on a phone)',
-            'Launched alongside your domain, email, and payments if you need them — one team, not four vendors',
+            'Most of your customers will find you on a phone, so we design for the small screen first.',
+            'If you also need a domain, email or online payments, the same team sets them up.',
           ],
           included: [
-            'Custom design',
-            'Mobile-responsive build',
-            'Contact/WhatsApp lead capture',
-            'Basic on-page SEO setup',
-            'Launch support',
+            'A design made for your business',
+            'A layout that works on phones, tablets and computers',
+            'Contact form and WhatsApp button',
+            'Basic search engine setup on each page',
+            'Help on launch day',
           ],
-          ctaLabel: 'Get a free quote on WhatsApp',
+          ctaLabel: 'Get a quote on WhatsApp',
           ctaMessage: "Hi SHG Designs, I'd like a free quote for a website.",
-          relatedLink: { label: 'See our pricing', href: '/pricing' },
         }}
       />
     </>

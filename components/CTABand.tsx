@@ -1,14 +1,13 @@
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import { whatsappLink } from '@/lib/constants'
 
 export default function CTABand({
-  heading = 'Ready to get started?',
-  body = "Tell us what your business needs and we'll get back to you with a straight answer, no obligation.",
+  heading = 'Tell us what you need',
+  body = 'Send a message on WhatsApp with a line or two about your business. We will reply with a price and what is included.',
   whatsappMessage = 'Hello SHG Designs, I would like a free quote.',
   whatsappLabel = 'Chat on WhatsApp',
-  secondaryLabel,
-  secondaryHref,
+  secondaryLabel = 'Use the quote form',
+  secondaryHref = '/#contact',
 }: {
   heading?: string
   body?: string
@@ -18,31 +17,17 @@ export default function CTABand({
   secondaryHref?: string
 }) {
   return (
-    <section className="section-pad bg-charcoal-950 relative overflow-hidden">
-      <div className="absolute inset-0 hex-bg opacity-30" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-amber-800/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 text-center">
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">{heading}</h2>
-        <p className="text-charcoal-300 text-lg leading-relaxed mb-8">{body}</p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href={whatsappLink(whatsappMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-2 px-8 py-4 bg-amber-600 hover:bg-amber-500 text-white font-semibold text-lg rounded-2xl transition-all duration-300 shadow-glow-amber hover:shadow-glow-amber-lg"
-          >
+    <section className="bg-brand-50">
+      <div className="wrap section grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div>
+          <h2 className="heading">{heading}</h2>
+          <p className="mt-3 max-w-xl text-lg text-charcoal-600">{body}</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <a href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener noreferrer" className="btn">
             {whatsappLabel}
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </a>
-          {secondaryLabel && secondaryHref && (
-            <Link
-              href={secondaryHref}
-              className="flex items-center gap-2 px-8 py-4 border border-charcoal-600 hover:border-amber-600 text-charcoal-200 hover:text-amber-400 font-semibold text-lg rounded-2xl transition-all duration-300"
-            >
-              {secondaryLabel}
-            </Link>
-          )}
+          <Link href={secondaryHref} className="btn-line">{secondaryLabel}</Link>
         </div>
       </div>
     </section>

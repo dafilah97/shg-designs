@@ -99,12 +99,12 @@ export default function SiteDetailPage({ params }: { params: { id: string } }) {
     .slice(0, 5)
 
   if (loading) {
-    return <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 text-amber-500 animate-spin" /></div>
+    return <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 text-brand-500 animate-spin" /></div>
   }
 
   if (notFound || !site) {
     return (
-      <div className="glass-dark rounded-2xl p-16 text-center text-charcoal-400">
+      <div className="panel rounded-2xl p-16 text-center text-charcoal-400">
         Site not found.
       </div>
     )
@@ -129,27 +129,27 @@ export default function SiteDetailPage({ params }: { params: { id: string } }) {
           Widget impressions and clicks on your site, plus visits to the hosted article pages. All-time totals.
         </p>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="glass-dark rounded-2xl p-5">
+          <div className="panel rounded-2xl p-5">
             <div className="flex items-center gap-2 text-charcoal-400 text-xs font-medium mb-2">
-              <Eye className="w-4 h-4 text-amber-500" /> Impressions
+              <Eye className="w-4 h-4 text-brand-500" /> Impressions
             </div>
             <div className="font-display text-2xl font-bold text-white">{impressions.toLocaleString()}</div>
           </div>
-          <div className="glass-dark rounded-2xl p-5">
+          <div className="panel rounded-2xl p-5">
             <div className="flex items-center gap-2 text-charcoal-400 text-xs font-medium mb-2">
-              <MousePointerClick className="w-4 h-4 text-amber-500" /> Clicks
+              <MousePointerClick className="w-4 h-4 text-brand-500" /> Clicks
             </div>
             <div className="font-display text-2xl font-bold text-white">{clicks.toLocaleString()}</div>
           </div>
-          <div className="glass-dark rounded-2xl p-5">
+          <div className="panel rounded-2xl p-5">
             <div className="flex items-center gap-2 text-charcoal-400 text-xs font-medium mb-2">
-              <Percent className="w-4 h-4 text-amber-500" /> Click-through rate
+              <Percent className="w-4 h-4 text-brand-500" /> Click-through rate
             </div>
             <div className="font-display text-2xl font-bold text-white">{ctr.toFixed(1)}%</div>
           </div>
-          <div className="glass-dark rounded-2xl p-5">
+          <div className="panel rounded-2xl p-5">
             <div className="flex items-center gap-2 text-charcoal-400 text-xs font-medium mb-2">
-              <Users className="w-4 h-4 text-amber-500" /> Unique visitors
+              <Users className="w-4 h-4 text-brand-500" /> Unique visitors
             </div>
             <div className="font-display text-2xl font-bold text-white">{uniqueVisitors.toLocaleString()}</div>
           </div>
@@ -165,13 +165,13 @@ export default function SiteDetailPage({ params }: { params: { id: string } }) {
       {postStats.length > 0 && (
         <div>
           <h2 className="font-display font-bold text-white text-lg mb-1 flex items-center gap-2">
-            <Trophy className="w-5 h-5 text-amber-500" /> Top performing posts
+            <Trophy className="w-5 h-5 text-brand-500" /> Top performing posts
           </h2>
           <p className="text-charcoal-400 text-sm mb-4">Ranked by views and clicks combined.</p>
           <div className="space-y-2">
             {postStats.map((s, i) => (
               <div key={s.post.id} className="flex items-center gap-4 bg-charcoal-900 border border-charcoal-800 rounded-2xl px-4 py-3">
-                <span className="w-7 h-7 rounded-full bg-amber-600/20 border border-amber-600/30 text-amber-400 text-sm font-bold flex items-center justify-center flex-shrink-0">
+                <span className="w-7 h-7 rounded-full bg-brand-600/20 border border-brand-600/30 text-brand-400 text-sm font-bold flex items-center justify-center flex-shrink-0">
                   {i + 1}
                 </span>
                 <span className="text-white font-medium text-sm truncate flex-1 min-w-0">{s.post.title}</span>
@@ -188,7 +188,7 @@ export default function SiteDetailPage({ params }: { params: { id: string } }) {
 
       {/* Content strategy */}
       {site.content_pillars.length > 0 && (
-        <div className="glass-dark rounded-2xl p-6">
+        <div className="panel rounded-2xl p-6">
           <h2 className="font-display font-bold text-white text-lg mb-1">Content strategy</h2>
           <p className="text-charcoal-400 text-sm mb-4">
             Every article is written to serve one of these pillars — derived from your business description, not picked at random.
@@ -199,7 +199,7 @@ export default function SiteDetailPage({ params }: { params: { id: string } }) {
               return (
                 <div key={pillar} className="flex items-center justify-between gap-3 bg-charcoal-950 border border-charcoal-800 rounded-xl px-4 py-3">
                   <span className="text-charcoal-200 text-sm font-medium">{pillar}</span>
-                  <span className="text-amber-500 text-xs font-semibold flex-shrink-0">{count} post{count === 1 ? '' : 's'}</span>
+                  <span className="text-brand-500 text-xs font-semibold flex-shrink-0">{count} post{count === 1 ? '' : 's'}</span>
                 </div>
               )
             })}
@@ -208,7 +208,7 @@ export default function SiteDetailPage({ params }: { params: { id: string } }) {
       )}
 
       {/* Embed snippet */}
-      <div className="glass-dark rounded-2xl p-6">
+      <div className="panel rounded-2xl p-6">
         <h2 className="font-display font-bold text-white text-lg mb-1">Embed your content</h2>
         <p className="text-charcoal-400 text-sm mb-4">
           Paste this once into any page on your site (e.g. a /blog page). New articles will appear there automatically.
@@ -237,7 +237,7 @@ export default function SiteDetailPage({ params }: { params: { id: string } }) {
         </div>
 
         {posts.length === 0 ? (
-          <div className="glass-dark rounded-2xl p-12 text-center text-charcoal-400 text-sm">
+          <div className="panel rounded-2xl p-12 text-center text-charcoal-400 text-sm">
             No posts yet. Your first article will appear here after the next scheduled run.
           </div>
         ) : (
@@ -256,7 +256,7 @@ export default function SiteDetailPage({ params }: { params: { id: string } }) {
                     </span>
                     <span className={`flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-medium border ${
                       post.source === 'ai'
-                        ? 'bg-amber-600/20 border-amber-600/30 text-amber-400'
+                        ? 'bg-brand-600/20 border-brand-600/30 text-brand-400'
                         : 'bg-blue-600/20 border-blue-600/30 text-blue-400'
                     }`}>
                       {post.source === 'ai' ? <Sparkles className="w-3 h-3" /> : <User className="w-3 h-3" />}
@@ -264,7 +264,7 @@ export default function SiteDetailPage({ params }: { params: { id: string } }) {
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-charcoal-400 text-xs">
-                    <span className="font-medium text-amber-500">{post.category}</span>
+                    <span className="font-medium text-brand-500">{post.category}</span>
                     <span>{new Date(post.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                     <span className="flex items-center gap-1" title="Impressions">
                       <Eye className="w-3.5 h-3.5" /> {events.filter((e) => e.post_id === post.id && e.event_type === 'impression').length}

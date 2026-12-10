@@ -37,7 +37,7 @@ export default function WebsiteCostBotswanaPost() {
         }}
       />
       <BlogPostLayout
-        eyebrow="Pricing"
+        category="Pricing"
         title="How Much Does a Website Cost in Botswana? A 2026 Price Guide"
         intro="If you've searched for &ldquo;website cost Botswana&rdquo; and come away with more questions than answers, you're not alone. Here's what actually drives the cost, and what you should expect to pay in 2026."
         ctaMessage="Hi SHG Designs, I'd like a quote for a website."
@@ -48,11 +48,11 @@ export default function WebsiteCostBotswanaPost() {
           <div className="mt-4">
             <BlogList
               items={[
-                <><strong className="text-white">Number of pages and complexity.</strong> A single landing page costs far less than a multi-page site with a blog, service pages, and a booking system.</>,
-                <><strong className="text-white">Whether you need e-commerce.</strong> Adding a product catalogue, cart, and checkout is a bigger build than an informational site.</>,
-                <><strong className="text-white">Payment integration.</strong> Connecting card payments is one thing; integrating local options like Orange Money or Smega takes extra setup.</>,
-                <><strong className="text-white">Domain and email.</strong> Some agencies quote the website only and leave you to sort out your own domain and business email separately — which adds cost and hassle later.</>,
-                <><strong className="text-white">Ongoing hosting and support.</strong> A one-time build fee often doesn&rsquo;t include hosting, updates, or support after launch.</>,
+                <><strong className="text-brand-950">Number of pages and complexity.</strong> A single landing page costs far less than a multi-page site with a blog, service pages, and a booking system.</>,
+                <><strong className="text-brand-950">Whether you need e-commerce.</strong> Adding a product catalogue, cart, and checkout is a bigger build than an informational site.</>,
+                <><strong className="text-brand-950">Payment integration.</strong> Connecting card payments is one thing; integrating local options like Orange Money or Smega takes extra setup.</>,
+                <><strong className="text-brand-950">Domain and email.</strong> Some agencies quote the website only and leave you to sort out your own domain and business email separately — which adds cost and hassle later.</>,
+                <><strong className="text-brand-950">Ongoing hosting and support.</strong> A one-time build fee often doesn&rsquo;t include hosting, updates, or support after launch.</>,
               ]}
             />
           </div>
@@ -62,15 +62,15 @@ export default function WebsiteCostBotswanaPost() {
           <BlogH2>Typical price ranges in Botswana (2026)</BlogH2>
           <BlogList
             items={[
-              <><strong className="text-white">Basic landing page:</strong> roughly P1,200–P2,500 — a small number of sections, minimal functionality.</>,
-              <><strong className="text-white">Full business website:</strong> roughly P3,000–P5,000 — multiple pages, a content management system, domain and email included.</>,
-              <><strong className="text-white">E-commerce or booking site with payment integration:</strong> roughly P5,500–P10,000+, depending on catalogue size and payment complexity.</>,
+              <><strong className="text-brand-950">Basic landing page:</strong> roughly P1,200–P2,500 — a small number of sections, minimal functionality.</>,
+              <><strong className="text-brand-950">Full business website:</strong> roughly P3,000–P5,000 — multiple pages, a content management system, domain and email included.</>,
+              <><strong className="text-brand-950">E-commerce or booking site with payment integration:</strong> roughly P5,500–P10,000+, depending on catalogue size and payment complexity.</>,
             ]}
           />
-          <p className="text-charcoal-300 text-base leading-relaxed mt-4">
+          <p className="text-lg leading-relaxed text-charcoal-700 mt-4">
             At SHG Designs, our packages start at P1,800 for a Starter site and scale up to P6,500+ for a full
             digital infrastructure build (website, domain, email, CMS, and payment gateway together) — see our
-            full <Link href="/pricing" className="text-amber-500 hover:text-amber-400 underline">pricing page</Link>.
+            full <Link href="/pricing" className="link">pricing page</Link>.
           </p>
         </section>
 
@@ -98,10 +98,10 @@ export default function WebsiteCostBotswanaPost() {
 
         <section>
           <BlogH2>Get a straight answer for your business</BlogH2>
-          <p className="text-charcoal-300 text-base leading-relaxed">
+          <p className="text-lg leading-relaxed text-charcoal-700">
             Every business is different, so the fastest way to know what your website will actually cost is to
             tell us what you need. Chat with us on WhatsApp for a free, no-obligation quote, or see our{' '}
-            <Link href="/pricing" className="text-amber-500 hover:text-amber-400 underline">pricing packages</Link>.
+            <Link href="/pricing" className="link">pricing packages</Link>.
           </p>
         </section>
       </BlogPostLayout>

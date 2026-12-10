@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { ShoppingCart } from 'lucide-react'
 import ServicePageContent from '@/components/ServicePageContent'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL } from '@/lib/constants'
@@ -35,27 +34,24 @@ export default function EcommerceWebsitePage() {
       />
       <ServicePageContent
         data={{
-          eyebrow: 'E-commerce Websites',
-          title: 'Sell online, built for how Botswana actually pays',
-          subheadline:
-            'An e-commerce site is only as good as its checkout. We build stores that support the payment methods your customers already use.',
-          icon: ShoppingCart,
+          name: 'Online store',
+          title: 'Sell online and take payment the way Botswana pays',
+          subheadline: 'An online shop with your products, prices and a checkout that accepts cards, Orange Money and Smega.',
           priceKey: 'ecommerce',
           whyChoose: [
-            'Payment gateway integration built for the local market, not just generic card checkout',
-            'Product/catalogue CMS you can manage yourself',
-            'Reliable hosting (99.9% uptime) so your store doesn’t go down during a sale',
+            'You can add products, change prices and manage orders yourself.',
+            'We can add WhatsApp ordering for customers who prefer to chat before they buy.',
           ],
           included: [
-            'Custom storefront design',
-            'Product catalogue setup',
-            'Payment gateway integration',
-            'Order/CMS management',
-            'Mobile checkout optimisation',
+            'Shop design for your brand',
+            'Your product catalogue, set up for you',
+            'Payment integration',
+            'Order and product management',
+            'Checkout that works well on a phone',
           ],
-          ctaLabel: 'Get a free e-commerce quote on WhatsApp',
+          ctaLabel: 'Get a shop quote on WhatsApp',
           ctaMessage: "Hi SHG Designs, I'd like a free quote for an e-commerce website.",
-          relatedLink: { label: 'How to accept Orange Money & Smega payments', href: '/blog/orange-money-smega-payments' },
+          relatedLink: { label: 'Read our guide to accepting Orange Money and Smega', href: '/blog/orange-money-smega-payments' },
         }}
       />
     </>

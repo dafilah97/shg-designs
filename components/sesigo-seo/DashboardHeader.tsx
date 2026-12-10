@@ -19,11 +19,11 @@ export default function DashboardHeader() {
     <header className="border-b border-charcoal-800">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link href="/sesigo-seo/dashboard" className="flex items-center gap-2">
-          <Hexagon className="w-6 h-6 text-amber-500 fill-amber-600/20" strokeWidth={1.5} />
-          <span className="font-display font-bold text-white text-base">SESIGO <span className="text-gradient">SEO</span></span>
+          <Hexagon className="w-6 h-6 text-brand-500 fill-brand-600/20" strokeWidth={1.5} />
+          <span className="font-display font-bold text-white text-base">SESIGO <span className="text-brand-300">SEO</span></span>
         </Link>
         <div className="flex items-center gap-2">
-          <Link href="/sesigo-seo/dashboard/sites/new" className="flex items-center gap-1.5 px-3 py-2 bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold rounded-xl transition-all duration-200">
+          <Link href="/sesigo-seo/dashboard/sites/new" className="flex items-center gap-1.5 px-3 py-2 bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold rounded-xl transition-all duration-200">
             <Plus className="w-4 h-4" /> Add site
           </Link>
           <button

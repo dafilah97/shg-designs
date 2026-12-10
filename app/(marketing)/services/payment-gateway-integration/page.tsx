@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { CreditCard } from 'lucide-react'
 import ServicePageContent from '@/components/ServicePageContent'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL } from '@/lib/constants'
@@ -35,25 +34,22 @@ export default function PaymentGatewayPage() {
       />
       <ServicePageContent
         data={{
-          eyebrow: 'Payment Gateway Integration',
-          title: 'Get paid online, the way your customers actually pay',
-          subheadline:
-            'Card-only checkout leaves money on the table in Botswana. We integrate the payment methods your customers already trust.',
-          icon: CreditCard,
+          name: 'Payment integration',
+          title: 'Take Orange Money, Smega and card payments online',
+          subheadline: 'We connect a payment gateway to your website so customers can pay with the methods they already use.',
           priceKey: 'payment',
           whyChoose: [
-            'Experience integrating local payment rails, not just generic international gateways',
-            'Secure, tested checkout flow',
-            'Built into your website or store from the start, not bolted on later',
+            'We test the whole checkout before your customers see it.',
+            'We can add payments to a website you already have, or build them into a new one.',
           ],
           included: [
             'Payment gateway setup and testing',
-            'Checkout flow integration',
-            'Receipt/confirmation setup',
+            'Checkout built into your website',
+            'Receipts and payment confirmations',
           ],
-          ctaLabel: 'Ask about accepting online payments on WhatsApp',
+          ctaLabel: 'Ask about payments on WhatsApp',
           ctaMessage: "Hi SHG Designs, I'd like to accept Orange Money/Smega payments on my website.",
-          relatedLink: { label: 'How to accept Orange Money & Smega payments', href: '/blog/orange-money-smega-payments' },
+          relatedLink: { label: 'Read our guide to accepting Orange Money and Smega', href: '/blog/orange-money-smega-payments' },
         }}
       />
     </>

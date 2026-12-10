@@ -37,7 +37,7 @@ export default function CoBwVsComPost() {
         }}
       />
       <BlogPostLayout
-        eyebrow="Domains"
+        category="Domains"
         title=".co.bw vs .com — Which Domain Is Right for Your Botswana Business?"
         intro="One of the first decisions when setting up a website is a small one that's easy to get wrong: which domain extension to register."
         ctaMessage="Hi SHG Designs, I'd like help deciding on a domain for my business."
@@ -50,8 +50,8 @@ export default function CoBwVsComPost() {
             services), this can be a genuine trust signal: it says &ldquo;we&rsquo;re here, in Botswana, not a
             faceless international site.&rdquo;
           </BlogP>
-          <p className="text-charcoal-300 text-base leading-relaxed mt-3">
-            <strong className="text-white">Good fit for:</strong> businesses serving mainly Botswana customers,
+          <p className="text-lg leading-relaxed text-charcoal-700 mt-3">
+            <strong className="text-brand-950">Good fit for:</strong> businesses serving mainly Botswana customers,
             government or B2B-facing businesses, brands leaning into local identity.
           </p>
         </section>
@@ -63,8 +63,8 @@ export default function CoBwVsComPost() {
             you&rsquo;re based, which can be an advantage if you&rsquo;re selling beyond Botswana, targeting a
             diaspora audience, or want a name that reads as international from the start.
           </BlogP>
-          <p className="text-charcoal-300 text-base leading-relaxed mt-3">
-            <strong className="text-white">Good fit for:</strong> businesses selling regionally or internationally,
+          <p className="text-lg leading-relaxed text-charcoal-700 mt-3">
+            <strong className="text-brand-950">Good fit for:</strong> businesses selling regionally or internationally,
             e-commerce brands with ambitions beyond Botswana, businesses whose ideal .co.bw name isn&rsquo;t
             available.
           </p>
@@ -90,10 +90,10 @@ export default function CoBwVsComPost() {
 
         <section>
           <BlogH2>Not sure which is right for you?</BlogH2>
-          <p className="text-charcoal-300 text-base leading-relaxed">
+          <p className="text-lg leading-relaxed text-charcoal-700">
             We register and set up domains as part of every website build, and we&rsquo;re happy to walk you
             through the .co.bw vs .com decision for your specific business. Chat with us on WhatsApp, or see our{' '}
-            <Link href="/services/domain-registration" className="text-amber-500 hover:text-amber-400 underline">
+            <Link href="/services/domain-registration" className="link">
               domain registration service
             </Link>
             .

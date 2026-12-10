@@ -31,20 +31,20 @@ export default function AdminLogin() {
   return (
     <div className="min-h-screen bg-charcoal-950 flex items-center justify-center px-4 relative overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 hex-bg opacity-40" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-900/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute inset-0 opacity-40" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-900/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-md">
         {/* Logo */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2.5 mb-4">
             <div className="relative">
-              <Hexagon className="w-10 h-10 text-amber-500 fill-amber-600/20" strokeWidth={1.5} />
-              <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-amber-300 font-display">SHG</span>
+              <Hexagon className="w-10 h-10 text-brand-500 fill-brand-600/20" strokeWidth={1.5} />
+              <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-brand-300 font-display">SHG</span>
             </div>
             <div className="leading-none text-left">
               <span className="block text-xl font-bold text-white font-display tracking-tight">
-                SHG <span className="text-gradient">Designs</span>
+                SHG <span className="text-brand-300">Designs</span>
               </span>
               <span className="block text-[10px] text-charcoal-500 tracking-widest uppercase">Admin Panel</span>
             </div>
@@ -54,7 +54,7 @@ export default function AdminLogin() {
         </div>
 
         {/* Card */}
-        <div className="glass-dark rounded-2xl p-8 shadow-glass">
+        <div className="panel rounded-2xl p-8">
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
               <label className="block text-charcoal-300 text-sm font-medium mb-1.5">Email Address</label>
@@ -103,7 +103,7 @@ export default function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 py-3 bg-amber-600 hover:bg-amber-500 disabled:opacity-60 text-white font-semibold rounded-xl transition-all duration-200 shadow-glow-amber mt-2"
+              className="w-full flex items-center justify-center gap-2 py-3 bg-brand-600 hover:bg-brand-500 disabled:opacity-60 text-white font-semibold rounded-xl transition-all duration-200 shadow-glow-amber mt-2"
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <LogIn className="w-5 h-5" />}
               {loading ? 'Signing in…' : 'Sign In'}

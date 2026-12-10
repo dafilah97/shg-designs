@@ -13,14 +13,13 @@ export default function SesigoSeoDemoPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Sesigo SEO"
         title="Live embed demo"
-        description="This is the exact widget snippet a customer pastes into their own site — running here, unmodified, pulling real articles from a live Sesigo SEO account."
+        description="This is the same snippet a customer pastes into their own website, showing real articles from a live account."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Sesigo SEO', href: '/sesigo-seo' }, { label: 'Demo' }]}
       />
 
-      <section className="section-pad bg-charcoal-950">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-white">
+        <div className="wrap section">
           <div id="sesigo-seo-blog" data-site="c0d5a87f5c6a915a400038d1e255bf93df2de27e580e1aa3"></div>
           <script src="https://sesigohivegroup.co.bw/sesigo-seo-widget.js" async></script>
         </div>

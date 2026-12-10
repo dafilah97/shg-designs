@@ -71,7 +71,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...sesigoPostUrls,
     { url: `${SITE_URL}/#services`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${SITE_URL}/#portfolio`, lastModified: now, changeFrequency: 'weekly', priority: 0.5 },
-    { url: `${SITE_URL}/#about`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${SITE_URL}/#work`, lastModified: now, changeFrequency: 'weekly', priority: 0.5 },
   ]
 }

@@ -114,7 +114,7 @@ export default function ContentAdmin() {
           <button
             onClick={handleSave}
             disabled={saving || !hasChanges}
-            className="flex items-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-all duration-200 shadow-glow-amber"
+            className="flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-all duration-200 shadow-glow-amber"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             {saving ? 'Saving…' : 'Save All Changes'}
@@ -123,14 +123,14 @@ export default function ContentAdmin() {
       </div>
 
       {hasChanges && (
-        <div className="flex items-center gap-2 px-4 py-3 bg-amber-600/10 border border-amber-600/30 rounded-xl text-amber-400 text-sm">
+        <div className="flex items-center gap-2 px-4 py-3 bg-brand-600/10 border border-brand-600/30 rounded-xl text-brand-400 text-sm">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           You have unsaved changes. Click "Save All Changes" to publish them.
         </div>
       )}
 
       {loading ? (
-        <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 text-amber-500 animate-spin" /></div>
+        <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 text-brand-500 animate-spin" /></div>
       ) : (
         <div className="space-y-8">
           {CONTENT_SCHEMA.map(({ section, fields }) => (
@@ -142,18 +142,18 @@ export default function ContentAdmin() {
                   <div key={key}>
                     <label className="flex items-center justify-between text-charcoal-300 text-sm font-medium mb-1.5">
                       {label}
-                      {changed && <span className="text-amber-500 text-xs font-medium">Modified</span>}
+                      {changed && <span className="text-brand-500 text-xs font-medium">Modified</span>}
                     </label>
                     {multiline ? (
                       <textarea
-                        className={`input-field resize-none h-24 ${changed ? 'border-amber-600/60' : ''}`}
+                        className={`input-field resize-none h-24 ${changed ? 'border-brand-600/60' : ''}`}
                         value={entries[key] ?? ''}
                         onChange={(e) => setEntries((prev) => ({ ...prev, [key]: e.target.value }))}
                         placeholder={`Enter ${label.toLowerCase()}…`}
                       />
                     ) : (
                       <input
-                        className={`input-field ${changed ? 'border-amber-600/60' : ''}`}
+                        className={`input-field ${changed ? 'border-brand-600/60' : ''}`}
                         value={entries[key] ?? ''}
                         onChange={(e) => setEntries((prev) => ({ ...prev, [key]: e.target.value }))}
                         placeholder={`Enter ${label.toLowerCase()}…`}

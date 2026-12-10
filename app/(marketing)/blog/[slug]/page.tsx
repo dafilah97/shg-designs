@@ -59,7 +59,7 @@ export default async function DynamicBlogPostPage({ params }: { params: { slug: 
         }}
       />
       <BlogPostLayout
-        eyebrow={post.category}
+        category={post.category}
         title={post.title}
         intro={post.description}
         ctaMessage={`Hi SHG Designs, I read "${post.title}" and would like a quote.`}

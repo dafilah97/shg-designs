@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ExternalLink, Hexagon } from 'lucide-react'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL } from '@/lib/constants'
 import { createSesigoSeoAdminClient } from '@/lib/sesigo-seo-admin'
@@ -55,7 +55,7 @@ export default async function HostedPostPage({ params }: { params: { key: string
   const url = `${SITE_URL}/sesigo-seo/p/${params.key}/${params.slug}`
 
   return (
-    <div className="min-h-screen bg-charcoal-950">
+    <div className="min-h-screen bg-white">
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -70,36 +70,36 @@ export default async function HostedPostPage({ params }: { params: { key: string
         }}
       />
 
-      <header className="border-b border-charcoal-800">
+      <header className="border-b border-brand-100">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/sesigo-seo" className="flex items-center gap-2">
-            <Hexagon className="w-6 h-6 text-amber-500 fill-amber-600/20" strokeWidth={1.5} />
-            <span className="font-display font-bold text-white text-sm">SESIGO <span className="text-gradient">SEO</span></span>
+            <Image src="/brand/shg-mark.png" alt="" width={26} height={28} />
+            <span className="font-bold text-brand-800">Sesigo SEO</span>
           </Link>
           {site.domain && (
             <a
               href={site.domain.startsWith('http') ? site.domain : `https://${site.domain}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-charcoal-400 hover:text-white text-sm transition-colors"
+              className="link"
             >
-              Visit {site.name} <ExternalLink className="w-3.5 h-3.5" />
+              Visit {site.name}
             </a>
           )}
         </div>
       </header>
 
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <p className="text-amber-500 text-xs font-semibold tracking-widest uppercase mb-3">{post.category}</p>
-        <h1 className="font-display font-bold text-white text-3xl md:text-4xl leading-tight mb-4">{post.title}</h1>
-        <p className="text-charcoal-400 text-lg mb-10">{post.description}</p>
+        <p className="font-medium text-brand-700 mb-3">{post.category}</p>
+        <h1 className="heading mb-4">{post.title}</h1>
+        <p className="text-charcoal-600 text-lg mb-10">{post.description}</p>
         <div className="prose-blog" dangerouslySetInnerHTML={{ __html: post.content_html }} />
       </article>
 
-      <footer className="border-t border-charcoal-800 py-8 text-center">
-        <p className="text-charcoal-500 text-xs">
-          Published by {site.name} &middot; Powered by{' '}
-          <Link href="/sesigo-seo" className="text-amber-500 hover:text-amber-400">SESIGO SEO</Link>
+      <footer className="border-t border-brand-100 py-8 text-center">
+        <p className="text-charcoal-600 text-sm">
+          Published by {site.name} with{' '}
+          <Link href="/sesigo-seo" className="link">Sesigo SEO</Link>
         </p>
       </footer>
 

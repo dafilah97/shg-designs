@@ -20,13 +20,13 @@ export default async function SesigoSeoDashboardPage() {
       </div>
 
       {typedSites.length === 0 ? (
-        <div className="glass-dark rounded-2xl p-16 text-center">
-          <Globe className="w-10 h-10 text-amber-500 mx-auto mb-4" />
+        <div className="panel rounded-2xl p-16 text-center">
+          <Globe className="w-10 h-10 text-brand-500 mx-auto mb-4" />
           <h2 className="font-display text-xl font-bold text-white mb-2">No sites yet</h2>
           <p className="text-charcoal-400 text-sm mb-6 max-w-sm mx-auto">
             Add your first website to start generating SEO content automatically.
           </p>
-          <Link href="/sesigo-seo/dashboard/sites/new" className="btn-primary inline-flex items-center gap-2">
+          <Link href="/sesigo-seo/dashboard/sites/new" className="btn gap-2">
             <PlusCircle className="w-4 h-4" /> Add your first site
           </Link>
         </div>
@@ -36,7 +36,7 @@ export default async function SesigoSeoDashboardPage() {
             <Link
               key={site.id}
               href={`/sesigo-seo/dashboard/sites/${site.id}`}
-              className="flex items-center justify-between gap-4 glass-dark rounded-2xl p-5 card-hover"
+              className="flex items-center justify-between gap-4 panel rounded-2xl p-5"
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-2 mb-1">
@@ -48,7 +48,7 @@ export default async function SesigoSeoDashboardPage() {
                   }`}>
                     {site.status === 'active' ? 'Active' : 'Paused'}
                   </span>
-                  <span className="px-2 py-0.5 rounded-lg text-xs font-medium border bg-amber-600/20 border-amber-600/30 text-amber-400 capitalize">
+                  <span className="px-2 py-0.5 rounded-lg text-xs font-medium border bg-brand-600/20 border-brand-600/30 text-brand-400 capitalize">
                     {site.plan}
                   </span>
                 </div>

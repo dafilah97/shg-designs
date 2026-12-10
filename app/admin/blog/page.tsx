@@ -74,7 +74,7 @@ export default function BlogAdmin() {
               return (
                 <div key={pillar} className="flex items-center justify-between gap-3 bg-charcoal-950 border border-charcoal-800 rounded-xl px-4 py-2.5">
                   <span className="text-charcoal-300 text-xs font-medium">{pillar}</span>
-                  <span className="text-amber-500 text-xs font-semibold flex-shrink-0">{count}</span>
+                  <span className="text-brand-500 text-xs font-semibold flex-shrink-0">{count}</span>
                 </div>
               )
             })}
@@ -83,7 +83,7 @@ export default function BlogAdmin() {
       )}
 
       {loading ? (
-        <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 text-amber-500 animate-spin" /></div>
+        <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 text-brand-500 animate-spin" /></div>
       ) : posts.length === 0 ? (
         <div className="rounded-2xl bg-charcoal-900 border border-charcoal-800 p-16 text-center text-charcoal-400">
           No posts yet. The AI content pipeline will publish here automatically on its schedule.
@@ -104,7 +104,7 @@ export default function BlogAdmin() {
                   </span>
                   <span className={`flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-medium border ${
                     post.source === 'ai'
-                      ? 'bg-amber-600/20 border-amber-600/30 text-amber-400'
+                      ? 'bg-brand-600/20 border-brand-600/30 text-brand-400'
                       : 'bg-blue-600/20 border-blue-600/30 text-blue-400'
                   }`}>
                     {post.source === 'ai' ? <Sparkles className="w-3 h-3" /> : <User className="w-3 h-3" />}
@@ -112,7 +112,7 @@ export default function BlogAdmin() {
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-charcoal-400 text-xs">
-                  <span className="font-medium text-amber-500">{post.category}</span>
+                  <span className="font-medium text-brand-500">{post.category}</span>
                   {post.pillar && <span>Pillar: {post.pillar}</span>}
                   <span>/blog/{post.slug}</span>
                   <span>{new Date(post.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>

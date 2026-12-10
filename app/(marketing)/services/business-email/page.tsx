@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Mail } from 'lucide-react'
 import ServicePageContent from '@/components/ServicePageContent'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL } from '@/lib/constants'
@@ -34,25 +33,21 @@ export default function BusinessEmailPage() {
       />
       <ServicePageContent
         data={{
-          eyebrow: 'Business Email',
-          title: 'Stop using a Gmail address for your business',
-          subheadline:
-            'A business email on your own domain builds trust the moment a customer sees it. We set it up properly and show you how to use it.',
-          icon: Mail,
+          name: 'Business email',
+          title: 'Email on your own domain',
+          subheadline: 'Send from info@yourbusiness.co.bw instead of a free Gmail address. We set it up and show you how to use it.',
           priceKey: 'email',
           whyChoose: [
-            'Full setup done for you — no technical back-and-forth',
-            'Works on your phone and computer from day one',
-            'Bundled with your domain and website for one clean setup',
+            'It works on your phone and your computer from the first day.',
+            'You need a domain first. If you do not have one, we can register it for you.',
           ],
           included: [
-            'Email account setup on your domain',
-            'Mobile/desktop configuration',
-            'Basic training on use',
+            'Mailboxes on your own domain',
+            'Setup on your phone and computer',
+            'A short walkthrough so you know how it works',
           ],
-          ctaLabel: 'Get business email set up on WhatsApp',
+          ctaLabel: 'Set up email on WhatsApp',
           ctaMessage: "Hi SHG Designs, I'd like help setting up business email.",
-          relatedLink: { label: 'See our pricing', href: '/pricing' },
         }}
       />
     </>

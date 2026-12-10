@@ -1,15 +1,13 @@
-import type { LucideIcon } from 'lucide-react'
 import Link from 'next/link'
-import { CheckCircle2, ArrowRight } from 'lucide-react'
 import PageHeader from '@/components/PageHeader'
 import CTABand from '@/components/CTABand'
 import { getServicePrices, type PriceKey } from '@/lib/prices'
+import { whatsappLink } from '@/lib/constants'
 
 export type ServicePageData = {
-  eyebrow: string
+  name: string
   title: string
   subheadline: string
-  icon: LucideIcon
   priceKey: PriceKey
   whyChoose: string[]
   included: string[]
@@ -19,73 +17,52 @@ export type ServicePageData = {
 }
 
 export default async function ServicePageContent({ data }: { data: ServicePageData }) {
-  const Icon = data.icon
   const prices = await getServicePrices()
+
   return (
     <>
       <PageHeader
-        eyebrow="Services"
         title={data.title}
         description={data.subheadline}
-        breadcrumbs={[{ label: 'Home', href: '/' }, { label: data.eyebrow }]}
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/#services' }, { label: data.name }]}
       />
 
-      <section className="section-pad bg-charcoal-950 relative overflow-hidden">
-        <div className="absolute inset-0 hex-bg opacity-30" />
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center text-center mb-14">
-            <div className="w-16 h-16 rounded-2xl glass-amber flex items-center justify-center">
-              <Icon className="w-8 h-8 text-amber-500" />
-            </div>
-            <div className="font-display text-3xl font-bold text-gradient mt-5">{prices[data.priceKey]}</div>
-            <Link href="/pricing" className="text-charcoal-400 hover:text-amber-400 text-sm mt-2 transition-colors">
-              Compare all prices
-            </Link>
+      <section className="bg-white">
+        <div className="wrap section grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+          <div className="self-start rounded-lg bg-brand-50 p-6 sm:p-8">
+            <h2 className="font-medium text-charcoal-600">{data.name}</h2>
+            <p className="mt-1 text-3xl font-extrabold tracking-tight text-brand-800">{prices[data.priceKey]}</p>
+            <a
+              href={whatsappLink(data.ctaMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn mt-6 w-full"
+            >
+              {data.ctaLabel}
+            </a>
+            <p className="mt-4"><Link href="/pricing" className="link">See all prices and packages</Link></p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-10">
-            {/* Why choose us */}
-            <div className="glass-dark rounded-2xl p-8">
-              <h2 className="font-display font-bold text-white text-xl mb-6">Why businesses choose us</h2>
-              <ul className="space-y-4">
-                {data.whyChoose.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-charcoal-300 text-sm leading-relaxed">
-                    <CheckCircle2 className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div>
+            <h2 className="heading">What you get</h2>
+            <ul className="mt-5 border-t-2 border-brand-800">
+              {data.included.map((item) => (
+                <li key={item} className="border-b border-brand-200 py-4 text-lg text-brand-950">{item}</li>
+              ))}
+            </ul>
 
-            {/* What's included */}
-            <div className="bg-gradient-to-br from-amber-600/10 to-amber-900/5 border border-amber-600/20 rounded-2xl p-8">
-              <h2 className="font-display font-bold text-white text-xl mb-6">What&rsquo;s included</h2>
-              <ul className="space-y-4">
-                {data.included.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-charcoal-300 text-sm leading-relaxed">
-                    <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            <h2 className="mt-14 text-2xl font-extrabold tracking-tight text-brand-950">Good to know</h2>
+            <div className="mt-4 max-w-2xl space-y-4 text-lg text-charcoal-600">
+              {data.whyChoose.map((item) => <p key={item}>{item}</p>)}
+              {data.relatedLink && (
+                <p><Link href={data.relatedLink.href} className="link">{data.relatedLink.label}</Link></p>
+              )}
             </div>
           </div>
-
-          {data.relatedLink && (
-            <div className="text-center mt-12">
-              <Link
-                href={data.relatedLink.href}
-                className="inline-flex items-center gap-1.5 text-amber-500 hover:text-amber-400 text-sm font-semibold transition-colors"
-              >
-                {data.relatedLink.label}
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          )}
         </div>
       </section>
 
-      <CTABand whatsappMessage={data.ctaMessage} whatsappLabel={data.ctaLabel} />
+      <CTABand whatsappMessage={data.ctaMessage} />
     </>
   )
 }

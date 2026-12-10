@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import PageHeader from '@/components/PageHeader'
 import { blogPosts } from '@/lib/blog'
 import { SITE_URL } from '@/lib/constants'
@@ -41,33 +40,28 @@ export default async function BlogIndexPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Blog"
-        title="Guides for Botswana businesses going digital"
-        description="Straight answers on pricing, payments, and domains, no fluff."
+        title="Guides for Botswana businesses"
+        description="Website prices, domains and online payments, explained."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Blog' }]}
       />
 
-      <section className="section-pad bg-charcoal-950">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          {allPosts.map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="group block glass-dark rounded-2xl p-7 card-hover"
-            >
-              <span className="inline-block text-amber-500 text-xs font-semibold tracking-widest uppercase mb-3">
-                {post.category}
-              </span>
-              <h2 className="font-display font-bold text-white text-xl md:text-2xl mb-3 group-hover:text-amber-400 transition-colors">
-                {post.title}
-              </h2>
-              <p className="text-charcoal-300 text-sm leading-relaxed mb-4">{post.description}</p>
-              <span className="inline-flex items-center gap-1.5 text-amber-500 text-sm font-semibold">
-                Read the guide
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </span>
-            </Link>
-          ))}
+      <section className="bg-white">
+        <div className="wrap section">
+          <ul className="border-t-2 border-brand-800">
+            {allPosts.map((post) => (
+              <li key={post.slug} className="grid gap-2 border-b border-brand-200 py-7 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
+                <h2 className="text-2xl font-bold leading-tight tracking-tight">
+                  <Link href={`/blog/${post.slug}`} className="underline decoration-brand-300 decoration-2 underline-offset-4 hover:decoration-brand-700">
+                    {post.title}
+                  </Link>
+                </h2>
+                <div>
+                  <p className="text-charcoal-600">{post.description}</p>
+                  <p className="mt-2 text-sm font-medium text-brand-700">{post.category}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>
