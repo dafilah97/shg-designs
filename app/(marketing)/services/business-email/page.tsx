@@ -39,6 +39,7 @@ export default function BusinessEmailPage() {
           subheadline:
             'A business email on your own domain builds trust the moment a customer sees it. We set it up properly and show you how to use it.',
           icon: Mail,
+          priceKey: 'email',
           whyChoose: [
             'Full setup done for you — no technical back-and-forth',
             'Works on your phone and computer from day one',

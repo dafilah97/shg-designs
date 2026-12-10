@@ -3,12 +3,14 @@ import Link from 'next/link'
 import { CheckCircle2, ArrowRight } from 'lucide-react'
 import PageHeader from '@/components/PageHeader'
 import CTABand from '@/components/CTABand'
+import { getServicePrices, type PriceKey } from '@/lib/prices'
 
 export type ServicePageData = {
   eyebrow: string
   title: string
   subheadline: string
   icon: LucideIcon
+  priceKey: PriceKey
   whyChoose: string[]
   included: string[]
   ctaLabel: string
@@ -16,8 +18,9 @@ export type ServicePageData = {
   relatedLink?: { label: string; href: string }
 }
 
-export default function ServicePageContent({ data }: { data: ServicePageData }) {
+export default async function ServicePageContent({ data }: { data: ServicePageData }) {
   const Icon = data.icon
+  const prices = await getServicePrices()
   return (
     <>
       <PageHeader
@@ -30,10 +33,14 @@ export default function ServicePageContent({ data }: { data: ServicePageData }) 
       <section className="section-pad bg-charcoal-950 relative overflow-hidden">
         <div className="absolute inset-0 hex-bg opacity-30" />
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-center mb-14">
+          <div className="flex flex-col items-center text-center mb-14">
             <div className="w-16 h-16 rounded-2xl glass-amber flex items-center justify-center">
               <Icon className="w-8 h-8 text-amber-500" />
             </div>
+            <div className="font-display text-3xl font-bold text-gradient mt-5">{prices[data.priceKey]}</div>
+            <Link href="/pricing" className="text-charcoal-400 hover:text-amber-400 text-sm mt-2 transition-colors">
+              Compare all prices
+            </Link>
           </div>
 
           <div className="grid md:grid-cols-2 gap-10">

@@ -39,6 +39,7 @@ export default function BrandIdentityPage() {
           subheadline:
             'Logo, colours, and the basics that make your business look consistent everywhere customers find you.',
           icon: Palette,
+          priceKey: 'brand',
           whyChoose: [
             'Designed to work with your new website from the start, not as an afterthought',
             'Simple, usable brand basics — not a 40-page guideline document you’ll never open',

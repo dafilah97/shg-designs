@@ -5,6 +5,7 @@ import PageHeader from '@/components/PageHeader'
 import CTABand from '@/components/CTABand'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL, whatsappLink } from '@/lib/constants'
+import { getServicePrices, type PriceKey } from '@/lib/prices'
 
 export const metadata: Metadata = {
   title: 'SHG Designs Pricing — Website Packages in Botswana | From P1,800',
@@ -62,9 +63,16 @@ const packages = [
   },
 ]
 
-const addOns = [
-  { name: 'Brand identity design (logo, colours, basics)', price: 'From P900' },
-  { name: 'Ongoing hosting & maintenance', price: 'From P150/month' },
+const individualServices: { name: string; priceKey: PriceKey; href?: string }[] = [
+  { name: 'Website design', priceKey: 'website', href: '/services/website-design' },
+  { name: 'E-commerce website', priceKey: 'ecommerce', href: '/services/ecommerce-website' },
+  { name: 'Domain registration & management', priceKey: 'domain', href: '/services/domain-registration' },
+  { name: 'Business email', priceKey: 'email', href: '/services/business-email' },
+  { name: 'Payment gateway integration', priceKey: 'payment', href: '/services/payment-gateway-integration' },
+  { name: 'Custom CMS', priceKey: 'cms' },
+  { name: 'Brand identity design (logo, colours, basics)', priceKey: 'brand', href: '/services/brand-identity-design' },
+  { name: 'Ongoing hosting & maintenance', priceKey: 'hosting' },
+  { name: 'Sesigo SEO (automated blog articles)', priceKey: 'seo', href: '/sesigo-seo' },
 ]
 
 const faqTeaser = [
@@ -73,7 +81,8 @@ const faqTeaser = [
   'Do you offer payment plans?',
 ]
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const prices = await getServicePrices()
   return (
     <>
       <JsonLd
@@ -151,14 +160,20 @@ export default function PricingPage() {
             ))}
           </div>
 
-          {/* Add-ons */}
+          {/* Individual services */}
           <div className="glass-dark rounded-2xl p-8 mb-16 max-w-3xl mx-auto">
-            <h3 className="font-display font-bold text-white text-xl mb-5">Add-ons</h3>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {addOns.map((a) => (
-                <div key={a.name} className="flex items-center justify-between gap-4 py-2 border-b border-charcoal-800 last:border-0">
-                  <span className="text-charcoal-300 text-sm">{a.name}</span>
-                  <span className="text-amber-400 text-sm font-semibold whitespace-nowrap">{a.price}</span>
+            <h3 className="font-display font-bold text-white text-xl mb-5">Individual services</h3>
+            <div>
+              {individualServices.map((s) => (
+                <div key={s.name} className="flex items-center justify-between gap-4 py-3 border-b border-charcoal-800 last:border-0">
+                  {s.href ? (
+                    <Link href={s.href} className="text-charcoal-300 hover:text-amber-400 text-sm transition-colors">
+                      {s.name}
+                    </Link>
+                  ) : (
+                    <span className="text-charcoal-300 text-sm">{s.name}</span>
+                  )}
+                  <span className="text-amber-400 text-sm font-semibold whitespace-nowrap">{prices[s.priceKey]}</span>
                 </div>
               ))}
             </div>
@@ -167,7 +182,7 @@ export default function PricingPage() {
           {/* FAQ teaser */}
           <div className="text-center max-w-2xl mx-auto">
             <p className="text-charcoal-400 text-sm mb-2">
-              &ldquo;{faqTeaser.join('&rdquo; &middot; &ldquo;')}&rdquo;
+              &ldquo;{faqTeaser.join('” · “')}&rdquo;
             </p>
             <Link href="/faq" className="text-amber-500 hover:text-amber-400 text-sm font-semibold transition-colors">
               See our full FAQ &rarr;

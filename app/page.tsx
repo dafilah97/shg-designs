@@ -6,14 +6,16 @@ import Portfolio from '@/components/sections/Portfolio'
 import RequestForm from '@/components/sections/RequestForm'
 import Footer from '@/components/Footer'
 import WhatsAppButton from '@/components/WhatsAppButton'
+import { getServicePrices } from '@/lib/prices'
 
-export default function Home() {
+export default async function Home() {
+  const prices = await getServicePrices()
   return (
     <main className="relative overflow-x-hidden">
       <Navbar />
       <Hero />
       <About />
-      <Services />
+      <Services prices={prices} />
       <Portfolio />
       <RequestForm />
       <Footer />

@@ -40,6 +40,7 @@ export default function WebsiteDesignPage() {
           subheadline:
             'We build sites for Botswana businesses, not templates dropped in from somewhere else. Fast to launch, easy to manage, built to bring in leads.',
           icon: Globe,
+          priceKey: 'website',
           whyChoose: [
             'Local team, local understanding — we know what Batswana customers expect from a business website',
             'Mobile-first design (most of your customers are finding you on a phone)',

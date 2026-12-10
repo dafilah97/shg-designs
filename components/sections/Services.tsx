@@ -1,13 +1,26 @@
 'use client'
 
 import Link from 'next/link'
-import { Globe, Server, Mail, CreditCard, Code2, Palette, ArrowRight, CheckCircle2 } from 'lucide-react'
+import { Globe, Server, Mail, CreditCard, Code2, Palette, ArrowRight, CheckCircle2, type LucideIcon } from 'lucide-react'
+import type { PriceKey, ServicePrices } from '@/lib/prices'
 
-const services = [
+const services: {
+  icon: LucideIcon
+  title: string
+  href: string | null
+  priceKey: PriceKey
+  tagline: string
+  description: string
+  features: string[]
+  color: string
+  accent: string
+  border: string
+}[] = [
   {
     icon: Globe,
     title: 'Website Design & Development',
     href: '/services/website-design',
+    priceKey: 'website',
     tagline: 'Pixel-perfect. Performance-driven.',
     description:
       'From sleek landing pages to full-scale e-commerce platforms, we build responsive, fast-loading websites that convert visitors into loyal customers.',
@@ -20,6 +33,7 @@ const services = [
     icon: Server,
     title: 'Domain Management',
     href: '/services/domain-registration',
+    priceKey: 'domain',
     tagline: 'Your identity on the web.',
     description:
       'We handle domain registration, DNS configuration, and renewal management so your brand always stays live and secure.',
@@ -32,6 +46,7 @@ const services = [
     icon: Mail,
     title: 'Business Email Provisioning',
     href: '/services/business-email',
+    priceKey: 'email',
     tagline: 'Look professional from day one.',
     description:
       'Custom branded email accounts (you@yourcompany.com) configured on reliable infrastructure, with spam protection and full device sync.',
@@ -44,6 +59,7 @@ const services = [
     icon: CreditCard,
     title: 'Payment Gateway Integration',
     href: '/services/payment-gateway-integration',
+    priceKey: 'payment',
     tagline: 'Get paid. Seamlessly.',
     description:
       'We integrate market-leading payment processors into your platform, enabling card payments, mobile money, and real-time transaction dashboards.',
@@ -56,6 +72,7 @@ const services = [
     icon: Code2,
     title: 'Custom CMS Solutions',
     href: null,
+    priceKey: 'cms',
     tagline: 'Your content. Your control.',
     description:
       'Admin dashboards and headless CMS architectures that put the power of content management directly in your hands, no coding required.',
@@ -68,6 +85,7 @@ const services = [
     icon: Palette,
     title: 'Brand Identity Design',
     href: '/services/brand-identity-design',
+    priceKey: 'brand',
     tagline: 'Stand out in every pixel.',
     description:
       'Logo creation, brand guidelines, and visual identity systems designed to make your business instantly recognizable and unforgettably professional.',
@@ -78,7 +96,7 @@ const services = [
   },
 ]
 
-export default function Services() {
+export default function Services({ prices }: { prices: ServicePrices }) {
   return (
     <section id="services" className="section-pad bg-charcoal-950 relative overflow-hidden">
       {/* Background */}
@@ -102,7 +120,7 @@ export default function Services() {
 
         {/* Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map(({ icon: Icon, title, href, tagline, description, features, color, accent, border }) => (
+          {services.map(({ icon: Icon, title, href, priceKey, tagline, description, features, color, accent, border }) => (
             <div
               key={title}
               className={`group relative bg-gradient-to-br ${color} rounded-2xl p-6 border ${border} transition-all duration-300 card-hover cursor-default`}
@@ -115,7 +133,7 @@ export default function Services() {
               <div className={`text-xs font-semibold tracking-widest uppercase ${accent} mb-1`}>
                 {tagline}
               </div>
-              <h3 className="font-display font-bold text-white text-xl mb-3">
+              <h3 className="font-display font-bold text-white text-xl mb-1">
                 {href ? (
                   <Link href={href} className="hover:underline">
                     {title}
@@ -124,6 +142,7 @@ export default function Services() {
                   title
                 )}
               </h3>
+              <div className="font-display font-bold text-white text-lg mb-3">{prices[priceKey]}</div>
               <p className="text-charcoal-300 text-sm leading-relaxed mb-5">{description}</p>
 
               {/* Features */}

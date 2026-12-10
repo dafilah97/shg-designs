@@ -40,6 +40,7 @@ export default function EcommerceWebsitePage() {
           subheadline:
             'An e-commerce site is only as good as its checkout. We build stores that support the payment methods your customers already use.',
           icon: ShoppingCart,
+          priceKey: 'ecommerce',
           whyChoose: [
             'Payment gateway integration built for the local market, not just generic card checkout',
             'Product/catalogue CMS you can manage yourself',

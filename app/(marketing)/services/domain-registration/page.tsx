@@ -39,6 +39,7 @@ export default function DomainRegistrationPage() {
           subheadline:
             'Whether it’s a .co.bw or a .com, we register it, configure it, and connect it to your website and email so there’s nothing left for you to figure out.',
           icon: Server,
+          priceKey: 'domain',
           whyChoose: [
             'We handle the technical setup (DNS, hosting connection) so nothing breaks later',
             'Advice on .co.bw vs .com for your specific business',

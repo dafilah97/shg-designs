@@ -40,6 +40,7 @@ export default function PaymentGatewayPage() {
           subheadline:
             'Card-only checkout leaves money on the table in Botswana. We integrate the payment methods your customers already trust.',
           icon: CreditCard,
+          priceKey: 'payment',
           whyChoose: [
             'Experience integrating local payment rails, not just generic international gateways',
             'Secure, tested checkout flow',
